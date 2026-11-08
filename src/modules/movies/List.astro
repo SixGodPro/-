@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { asset } from '../../lib/assets';
+import { formatDate } from '../../lib/content';
+
+interface Props {
+  items: any[];
+  limit?: number;
+}
+
+const { items, limit } = Astro.props;
+const list = limit ? items.slice(0, limit) : items;
+---
+
+{
+  list.length === 0 ? (
+    <p class="empty">还没放进片子。这一格空着也挺好。</p>
+  ) : (
+    <div class="cards">
+      {list.map((entry) => {
+        const d = entry.data;
+        const poster = asset(d.poster);
+        return (
+          <a class="card reveal" href={`/movies/${entry.id}/`}>
+            {poster && (
+              <div class="card__media" style="aspect-ratio:2/3">
+                <Image src={poster} alt="" widths={[300, 600]} sizes="(max-width: 720px) 100vw, 280px" />
+              </div>
+            )}
+            <div class="card__body">
+              <h3 class="card__title">{d.title}</h3>
+              {d.note && <p class="card__desc">{d.note}</p>}
+              <div class="card__meta">
+                {d.year && <span>{d.year}</span>}
+                {d.rating !== undefined && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{d.rating.toFixed(1)}</span>
+                  </>
+                )}
+                <span aria-hidden="true">·</span>
+                <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  )
+}

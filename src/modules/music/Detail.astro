@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { asset } from '../../lib/assets';
+import { formatDate, getPublished } from '../../lib/content';
+
+interface Props {
+  entry: any;
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const cover = asset(d.cover);
+const { Content } = await render(entry);
+const hasBody = Boolean(entry.body?.trim());
+
+const all = await getPublished('music');
+const idx = all.findIndex((e) => e.id === entry.id);
+const prev = idx > 0 ? all[idx - 1] : null;
+const next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
+---
+
+<article class="wrap">
+  <header class="detail-head">
+    <a class="detail-head__back" href="/music/">← 返回列表</a>
+    <h1 class="detail-title">{d.title}</h1>
+    <div class="detail-meta">
+      <span>{d.artist}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+      {
+        d.tags?.length > 0 && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span class="tags">
+              {d.tags.map((t: string) => (
+                <span class="tag">{t}</span>
+              ))}
+            </span>
+          </>
+        )
+      }
+    </div>
+  </header>
+
+  <div class="music-detail">
+    <button
+      type="button"
+      class="track__cover music-detail__cover"
+      data-track-src={d.audio}
+      data-track-title={d.title}
+      data-track-artist={d.artist}
+      data-track-cover={cover?.src ?? ''}
+      aria-label={`播放 ${d.title}`}
+    >
+      {cover ? <Image src={cover} alt="" width={440} height={440} /> : <span aria-hidden="true">♪</span>}
+      <span class="track__play" aria-hidden="true">▶</span>
+    </button>
+
+    <div class="music-detail__body">
+      {d.note && <p class="note" style="margin-top:0">{d.note}</p>}
+      {hasBody && (
+        <div class="prose" style="margin-top:var(--s-4)">
+          <Content />
+        </div>
+      )}
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="上一首下一首">
+    <span>{prev ? <a href={`/music/${prev.id}/`}>← {prev.data.title}</a> : null}</span>
+    <span>{next ? <a href={`/music/${next.id}/`}>{next.data.title} →</a> : null}</span>
+  </nav>
+</article>

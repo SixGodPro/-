@@ -1,0 +1,191 @@
+---
+/**
+ * 常驻播放器。transition:persist 让它跨页不重建，切页面时音乐不断。
+ * 任何页面上的元素只要带 data-track-src / data-track-title / data-track-artist / data-track-cover，
+ * 点一下就能播 —— 模块不需要知道播放器怎么实现。
+ */
+---
+
+<div class="player" id="player" data-visible="false" data-playing="false" transition:persist>
+  <img class="player__cover" data-el="cover" alt="" width="44" height="44" />
+  <div class="player__meta">
+    <div class="player__title" data-el="title">未选择</div>
+    <div class="player__artist" data-el="artist">点一首听听</div>
+  </div>
+  <canvas class="player__viz" data-el="viz" width="192" height="56" aria-hidden="true"></canvas>
+  <button class="player__toggle" type="button" data-el="toggle" aria-label="播放或暂停">▶</button>
+  <div class="player__progress"><i data-el="bar"></i></div>
+  <audio data-el="audio" preload="none"></audio>
+</div>
+
+<script>
+  type TrackMeta = { src: string; title: string; artist: string; cover: string };
+
+  const boot = () => {
+    const root = document.getElementById('player');
+    if (!root) return;
+
+    const audio = root.querySelector<HTMLAudioElement>('[data-el="audio"]')!;
+    const cover = root.querySelector<HTMLImageElement>('[data-el="cover"]')!;
+    const title = root.querySelector<HTMLElement>('[data-el="title"]')!;
+    const artist = root.querySelector<HTMLElement>('[data-el="artist"]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-el="toggle"]')!;
+    const bar = root.querySelector<HTMLElement>('[data-el="bar"]')!;
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-el="viz"]')!;
+    const ctx2d = canvas.getContext('2d');
+
+    let current: string | null = null;
+    let ctx: AudioContext | null = null;
+    let analyser: AnalyserNode | null = null;
+    let source: MediaElementAudioSourceNode | null = null;
+    let raf = 0;
+
+    /* ---------- 频谱：只在播放时跑，不播放不耗电 ---------- */
+    const ensureAudioGraph = () => {
+      if (ctx) return;
+      const AC = window.AudioContext || (window as any).webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 64;
+      analyser.smoothingTimeConstant = 0.78;
+      source = ctx.createMediaElementSource(audio);
+      source.connect(analyser);
+      analyser.connect(ctx.destination);
+    };
+
+    const draw = () => {
+      if (!ctx2d || !analyser) return;
+      const n = analyser.frequencyBinCount;
+      const data = new Uint8Array(n);
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx2d.clearRect(0, 0, w, h);
+      const accent = getComputedStyle(root).getPropertyValue('--accent').trim() || '#e0a86a';
+      ctx2d.fillStyle = accent;
+
+      const loop = () => {
+        analyser!.getByteFrequencyData(data);
+        ctx2d!.clearRect(0, 0, w, h);
+        const bars = 22;
+        const step = Math.floor(n / bars) || 1;
+        const bw = w / bars;
+        for (let i = 0; i < bars; i++) {
+          const v = data[i * step] / 255;
+          const bh = Math.max(2, v * h * 0.92);
+          ctx2d!.globalAlpha = 0.35 + v * 0.65;
+          ctx2d!.fillRect(i * bw + 1, h - bh, bw - 2, bh);
+        }
+        raf = requestAnimationFrame(loop);
+      };
+      cancelAnimationFrame(raf);
+      loop();
+    };
+
+    const stopDraw = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (ctx2d) ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+    };
+
+    /* ---------- 状态同步 ---------- */
+    const markActive = (src: string | null) => {
+      document.querySelectorAll<HTMLElement>('[data-track-src]').forEach((el) => {
+        el.classList.toggle('is-active', !!src && el.dataset.trackSrc === src);
+        const wrap = el.closest('.track');
+        if (wrap) wrap.classList.toggle('is-active', !!src && el.dataset.trackSrc === src);
+      });
+    };
+
+    const setPlayingState = (playing: boolean) => {
+      root.dataset.playing = String(playing);
+      toggle.textContent = playing ? '❚❚' : '▶';
+      toggle.setAttribute('aria-label', playing ? '暂停' : '播放');
+      if (playing) draw();
+      else stopDraw();
+    };
+
+    const load = (meta: TrackMeta, autoplay = true) => {
+      current = meta.src;
+      audio.src = meta.src;
+      title.textContent = meta.title;
+      artist.textContent = meta.artist;
+      cover.src = meta.cover;
+      cover.alt = meta.title;
+      root.dataset.visible = 'true';
+      markActive(meta.src);
+      if (autoplay) {
+        ensureAudioGraph();
+        void ctx?.resume();
+        audio.play().catch(() => setPlayingState(false));
+      }
+    };
+
+    /* ---------- 事件：委托到 document，页面换了也不用重绑 ---------- */
+    const onClick = (event: MouseEvent) => {
+      const target = (event.target as HTMLElement)?.closest<HTMLElement>('[data-track-src]');
+      if (!target || !target.dataset.trackSrc) return;
+      event.preventDefault();
+
+      const meta: TrackMeta = {
+        src: target.dataset.trackSrc,
+        title: target.dataset.trackTitle || '未知曲目',
+        artist: target.dataset.trackArtist || '',
+        cover: target.dataset.trackCover || '',
+      };
+
+      if (current === meta.src) {
+        if (audio.paused) {
+          ensureAudioGraph();
+          void ctx?.resume();
+          void audio.play();
+        } else {
+          audio.pause();
+        }
+        return;
+      }
+      load(meta);
+    };
+
+    toggle.addEventListener('click', () => {
+      if (!current) return;
+      if (audio.paused) {
+        ensureAudioGraph();
+        void ctx?.resume();
+        void audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener('play', () => setPlayingState(true));
+    audio.addEventListener('pause', () => setPlayingState(false));
+    audio.addEventListener('ended', () => setPlayingState(false));
+    audio.addEventListener('timeupdate', () => {
+      const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      bar.style.width = `${pct}%`;
+    });
+
+    const progress = root.querySelector('.player__progress');
+    progress?.addEventListener('click', (event) => {
+      if (!audio.duration) return;
+      const rect = (progress as HTMLElement).getBoundingClientRect();
+      const ratio = (event.clientX - rect.left) / rect.width;
+      audio.currentTime = Math.max(0, Math.min(1, ratio)) * audio.duration;
+    });
+
+    document.addEventListener('click', onClick);
+
+    // 换页后把当前播放项重新标记（新 DOM 上的按钮没有 is-active 类）
+    document.addEventListener('astro:after-swap', () => {
+      if (current) markActive(current);
+      setPlayingState(!audio.paused);
+    });
+  };
+
+  if (!(window as any).__playerBooted) {
+    (window as any).__playerBooted = true;
+    if (document.readyState !== 'loading') boot();
+    else document.addEventListener('DOMContentLoaded', boot, { once: true });
+  }
+</script>

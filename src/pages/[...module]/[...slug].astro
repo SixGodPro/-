@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allModules, DetailComponent } from '../../modules/registry';
+import { getPublished } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const meta of allModules) {
+    const entries = await getPublished(meta.slug as any);
+    for (const entry of entries) {
+      paths.push({
+        params: { module: meta.slug, slug: entry.id },
+        props: { meta, entry },
+      });
+    }
+  }
+  return paths;
+}
+
+const { meta, entry } = Astro.props;
+const Detail = DetailComponent(meta.slug);
+const description = entry.data.description ?? entry.data.note ?? meta.subtitle;
+---
+
+<Base title={entry.data.title} description={description}>
+  <Detail entry={entry} />
+</Base>

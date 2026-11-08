@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+import { navModules } from '../modules/registry';
+---
+
+<Base title="页面不存在" description="这条路径上没有东西。">
+  <section class="wrap hero">
+    <p class="hero__eyebrow">404</p>
+    <h1 class="hero__title">这里<em>什么都没有</em></h1>
+    <p class="hero__intro">可能链接旧了，也可能我还没做完这一页。</p>
+    <div class="hero__actions">
+      <a class="btn btn--solid" href="/">回首页</a>
+      {navModules.slice(0, 3).map((m) => <a class="btn" href={`/${m.slug}/`}>{m.title}</a>)}
+    </div>
+  </section>
+</Base>

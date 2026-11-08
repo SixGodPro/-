@@ -1,0 +1,105 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { site } from '../site.config';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MusicPlayer from '../components/MusicPlayer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.intro } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
+---
+
+<!doctype html>
+<html lang={site.lang} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0c0c0e" />
+    <ClientRouter />
+    <noscript>
+      <style>
+        /* 没有 JS 时不能把内容藏起来 */
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+    <script is:inline>
+      // 先定主题再渲染，避免白屏闪烁。默认暗色（这是站位设计的基调），
+      // 用户手动切过就记住他的选择。
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          document.documentElement.dataset.theme = saved || 'dark';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <MusicPlayer />
+
+    <script>
+      // 顶栏滚动状态 + 入场动画。ClientRouter 换页后 DOM 是新的，所以挂在 astro:page-load 上。
+      const initUi = () => {
+        const header = document.querySelector('.site-header');
+        if (header) {
+          const onScroll = () => {
+            header.setAttribute('data-scrolled', String(window.scrollY > 8));
+          };
+          onScroll();
+          window.addEventListener('scroll', onScroll, { passive: true });
+        }
+
+        const targets = document.querySelectorAll<HTMLElement>('.reveal:not(.is-in)');
+        if (!('IntersectionObserver' in window) || targets.length === 0) {
+          targets.forEach((el) => el.classList.add('is-in'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
+        );
+        targets.forEach((el, i) => {
+          el.style.setProperty('--reveal-delay', `${Math.min(i, 6) * 60}ms`);
+          io.observe(el);
+        });
+      };
+
+      document.addEventListener('astro:page-load', initUi);
+      if (!(window as any).__uiBooted) {
+        (window as any).__uiBooted = true;
+        if (document.readyState !== 'loading') initUi();
+        else document.addEventListener('DOMContentLoaded', initUi);
+      }
+    </script>
+  </body>
+</html>

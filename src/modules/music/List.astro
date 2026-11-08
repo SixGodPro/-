@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { asset } from '../../lib/assets';
+import { formatDuration } from '../../lib/content';
+
+interface Props {
+  items: any[];
+  limit?: number;
+}
+
+const { items, limit } = Astro.props;
+const list = limit ? items.slice(0, limit) : items;
+---
+
+{
+  list.length === 0 ? (
+    <p class="empty">还没放歌。把音频放进 public/audio/，再在 src/content/music/ 里登记一首。</p>
+  ) : (
+    <div class="tracks">
+      {list.map((entry) => {
+        const d = entry.data;
+        const cover = asset(d.cover);
+        const coverUrl = cover?.src ?? '';
+        return (
+          <div class="track reveal">
+            <button
+              class="track__cover"
+              type="button"
+              data-track-src={d.audio}
+              data-track-title={d.title}
+              data-track-artist={d.artist}
+              data-track-cover={coverUrl}
+              aria-label={`播放 ${d.title}`}
+            >
+              {cover ? <Image src={cover} alt="" width={112} height={112} /> : <span aria-hidden="true">♪</span>}
+              <span class="track__play" aria-hidden="true">▶</span>
+            </button>
+
+            <a class="track__main" href={`/music/${entry.id}/`}>
+              <div class="track__title">{d.title}</div>
+              <div class="track__artist">{d.artist}</div>
+              {d.note && <div class="track__note">{d.note}</div>}
+            </a>
+
+            <div class="track__side">
+              {d.duration ? <span>{formatDuration(d.duration)}</span> : null}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  )
+}

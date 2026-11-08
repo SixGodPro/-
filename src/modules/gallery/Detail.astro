@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { asset } from '../../lib/assets';
+import { formatDate, getPublished } from '../../lib/content';
+
+interface Props {
+  entry: any;
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const images = (d.images ?? []).map((n: string) => asset(n)).filter(Boolean);
+const { Content } = await render(entry);
+const hasBody = Boolean(entry.body?.trim());
+
+const all = await getPublished('gallery');
+const idx = all.findIndex((e) => e.id === entry.id);
+const prev = idx > 0 ? all[idx - 1] : null;
+const next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
+---
+
+<article class="wrap">
+  <header class="detail-head">
+    <a class="detail-head__back" href="/gallery/">← 返回列表</a>
+    <h1 class="detail-title">{d.title}</h1>
+    <div class="detail-meta">
+      {d.medium && <span>{d.medium}</span>}
+      {
+        d.year && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{d.year}</span>
+          </>
+        )
+      }
+      <span aria-hidden="true">·</span>
+      <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+    </div>
+  </header>
+
+  <div class="stack" style="max-width:1000px">
+    {
+      images.map((img: any) => (
+        <Image
+          src={img}
+          alt={d.title}
+          widths={[800, 1400]}
+          sizes="(max-width: 1000px) 100vw, 1000px"
+        />
+      ))
+    }
+  </div>
+
+  {d.note && <p class="note" style="max-width:68ch">{d.note}</p>}
+
+  {
+    hasBody && (
+      <div class="prose" style="margin-top:var(--s-5)">
+        <Content />
+      </div>
+    )
+  }
+
+  <nav class="pager" aria-label="上一件下一件">
+    <span>{prev ? <a href={`/gallery/${prev.id}/`}>← {prev.data.title}</a> : null}</span>
+    <span>{next ? <a href={`/gallery/${next.id}/`}>{next.data.title} →</a> : null}</span>
+  </nav>
+</article>

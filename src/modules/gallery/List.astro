@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import { asset } from '../../lib/assets';
+
+interface Props {
+  items: any[];
+  limit?: number;
+}
+
+const { items, limit } = Astro.props;
+
+// 一条内容可能有多张图，先摊平成图片列表
+const tiles = (limit ? items.slice(0, limit) : items).flatMap((entry) =>
+  (entry.data.images ?? []).map((name: string) => ({
+    src: asset(name),
+    name,
+    title: entry.data.title,
+    year: entry.data.year ?? '',
+    href: `/gallery/${entry.id}/`,
+  }))
+);
+---
+
+{
+  tiles.length === 0 ? (
+    <p class="empty">画还没挂上墙。把图片放进 src/assets/，在 src/content/gallery/ 里登记一张。</p>
+  ) : (
+    <>
+      <div class="masonry">
+        {tiles.map((t, i) =>
+          t.src ? (
+            <button
+              type="button"
+              class="tile reveal"
+              data-lightbox
+              data-index={i}
+              data-full={t.src.src}
+              data-caption={t.title}
+              data-href={t.href}
+              aria-label={`放大查看 ${t.title}`}
+            >
+              <Image
+                src={t.src}
+                alt={t.title}
+                widths={[400, 800, 1200]}
+                sizes="(max-width: 720px) 100vw, 380px"
+              />
+              <span class="tile__cap">
+                <span>{t.title}</span>
+                <span>{t.year}</span>
+              </span>
+            </button>
+          ) : null
+        )}
+      </div>
+
+      <dialog class="lightbox" data-lightbox-dialog aria-label="图片查看">
+        <button class="lightbox__close" type="button" data-lb-close aria-label="关闭">✕</button>
+        <button class="lightbox__nav" type="button" data-lb-dir="prev" aria-label="上一张">‹</button>
+        <img data-lb-img alt="" />
+        <button class="lightbox__nav" type="button" data-lb-dir="next" aria-label="下一张">›</button>
+        <a data-lb-detail class="lightbox__detail" href="#">查看详情</a>
+      </dialog>
+    </>
+  )
+}
+
+<style>
+  .lightbox__detail {
+    position: absolute;
+    bottom: 1.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--step--1);
+    color: rgba(255, 255, 255, 0.75);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 2px;
+  }
+  .lightbox__detail:hover {
+    color: #fff;
+  }
+</style>
+
+<script>
+  // 用 document 级委托 + 一次性初始化：ClientRouter 换页时脚本不会重跑，
+  // 但新页面的灯箱依然能用。
+  if (!(window as any).__lightboxBooted) {
+    (window as any).__lightboxBooted = true;
+
+    const getDialog = () => document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+    const getTiles = () => [...document.querySelectorAll<HTMLElement>('[data-lightbox]')];
+    let current = 0;
+
+    const show = (index: number) => {
+      const dialog = getDialog();
+      const tiles = getTiles();
+      if (!dialog || tiles.length === 0) return;
+      current = (index + tiles.length) % tiles.length;
+      const tile = tiles[current];
+      const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]');
+      const detail = dialog.querySelector<HTMLAnchorElement>('[data-lb-detail]');
+      if (img) {
+        img.src = tile.dataset.full || '';
+        img.alt = tile.dataset.caption || '';
+      }
+      if (detail) detail.href = tile.dataset.href || '#';
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const tile = target.closest<HTMLElement>('[data-lightbox]');
+      if (tile) {
+        event.preventDefault();
+        const dialog = getDialog();
+        if (!dialog) return;
+        show(Number(tile.dataset.index || 0));
+        dialog.showModal();
+        return;
+      }
+
+      const dir = target.closest<HTMLElement>('[data-lb-dir]')?.dataset.lbDir;
+      if (dir) {
+        show(current + (dir === 'next' ? 1 : -1));
+        return;
+      }
+
+      if (target.closest('[data-lb-close]')) {
+        getDialog()?.close();
+        return;
+      }
+
+      // 点空白处关闭
+      const dialog = getDialog();
+      if (dialog && event.target === dialog) dialog.close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const dialog = getDialog();
+      if (!dialog?.open) return;
+      if (event.key === 'ArrowRight') show(current + 1);
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'Escape') dialog.close();
+    });
+  }
+</script>

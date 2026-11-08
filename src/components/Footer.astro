@@ -1,0 +1,14 @@
+---
+import { site } from '../site.config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© {year} {site.author}　·　{site.tagline}</p>
+    <div class="socials">
+      {site.socials.map((s) => <a href={s.href} rel="noopener">{s.label}</a>)}
+    </div>
+  </div>
+</footer>

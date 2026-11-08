@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allModules, ListComponent, getModule } from '../../modules/registry';
+import { getPublished, collectTags } from '../../lib/content';
+
+export function getStaticPaths() {
+  return allModules.map((meta) => ({
+    params: { module: meta.slug },
+    props: { meta },
+  }));
+}
+
+const { meta } = Astro.props;
+const entries = await getPublished(meta.slug as any);
+const List = ListComponent(meta.slug);
+const tags = collectTags(entries as any);
+
+// 让 TS 知道这是已注册的模块
+if (!getModule(meta.slug)) throw new Error(`未知模块 ${meta.slug}`);
+---
+
+<Base title={meta.title} description={meta.subtitle}>
+  <section class="wrap detail-head" style="padding-bottom:var(--s-5)">
+    <a class="detail-head__back" href="/">← 首页</a>
+    <h1 class="detail-title">
+      <span style="color:var(--accent)" aria-hidden="true">{meta.glyph}</span>
+      {meta.title}
+    </h1>
+    <p class="hero__intro" style="font-size:var(--step-0);margin-top:var(--s-2)">{meta.subtitle}</p>
+    {tags.length > 0 && (
+      <div class="tags" style="margin-top:var(--s-3)">
+        {tags.map((t) => (
+          <span class="tag">{t}</span>
+        ))}
+      </div>
+    )}
+    <p class="detail-meta">共 {entries.length} 条</p>
+  </section>
+
+  <section class="wrap">
+    <List items={entries} />
+  </section>
+</Base>

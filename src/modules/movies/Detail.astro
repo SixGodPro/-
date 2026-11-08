@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { asset } from '../../lib/assets';
+import { formatDate, getPublished } from '../../lib/content';
+
+interface Props {
+  entry: any;
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const poster = asset(d.poster);
+const { Content } = await render(entry);
+const hasBody = Boolean(entry.body?.trim());
+---
+
+<article class="wrap">
+  <header class="detail-head">
+    <a class="detail-head__back" href="/movies/">← 返回列表</a>
+    <h1 class="detail-title">{d.title}</h1>
+    <div class="detail-meta">
+      {d.director && <span>{d.director}</span>}
+      {d.year && <><span aria-hidden="true">·</span><span>{d.year}</span></>}
+      <span aria-hidden="true">·</span>
+      <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+      {d.tags?.length > 0 && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span class="tags">{d.tags.map((t: string) => <span class="tag">{t}</span>)}</span>
+        </>
+      )}
+    </div>
+  </header>
+
+  <div class="music-detail">
+    {poster && (
+      <div style="width:220px;border-radius:var(--radius);overflow:hidden">
+        <Image src={poster} alt="" width={440} height={660} />
+      </div>
+    )}
+    <div>
+      {d.note && <p class="note" style="margin-top:0">{d.note}</p>}
+      {hasBody && (
+        <div class="prose" style="margin-top:var(--s-4)">
+          <Content />
+        </div>
+      )}
+    </div>
+  </div>
+</article>

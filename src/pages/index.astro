@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+import { homeModules, ListComponent } from '../modules/registry';
+import { getPublished } from '../lib/content';
+
+const sections = await Promise.all(
+  homeModules.map(async (meta) => ({
+    meta,
+    entries: await getPublished(meta.slug as any),
+    List: ListComponent(meta.slug),
+  }))
+);
+---
+
+<Base>
+  <section class="wrap hero">
+    <p class="hero__eyebrow">{site.author}</p>
+    <h1 class="hero__title">
+      把喜欢的东西<br /><em>安静地</em>放在这里
+    </h1>
+    <p class="hero__intro">{site.intro}</p>
+    <div class="hero__actions">
+      {homeModules.map((m) => (
+        <a class="btn" href={`/${m.slug}/`}>
+          <span aria-hidden="true">{m.glyph}</span>
+          {m.title}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {
+    sections.map(({ meta, entries, List }) => (
+      <section class="wrap section">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title">
+              <span class="section__glyph" aria-hidden="true">{meta.glyph}</span>
+              {meta.title}
+            </h2>
+            <p class="section__sub">{meta.subtitle}</p>
+          </div>
+          {entries.length > 0 && (
+            <a class="section__more" href={`/${meta.slug}/`}>
+              全部 {entries.length} 条 →
+            </a>
+          )}
+        </div>
+        <List items={entries} limit={meta.homepageLimit} />
+      </section>
+    ))
+  }
+</Base>

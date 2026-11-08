@@ -1,0 +1,54 @@
+---
+import { site } from '../site.config';
+import { navModules } from '../modules/registry';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (slug: string) => path === `/${slug}` || path.startsWith(`/${slug}/`);
+---
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/">
+      <span class="brand__glyph">✦</span>
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      {navModules.map((m) => (
+        <a href={`/${m.slug}/`} aria-current={isCurrent(m.slug) ? 'page' : undefined}>
+          {m.title}
+        </a>
+      ))}
+    </nav>
+
+    <a class="icon-btn" href="/about/" aria-label="关于">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5M12 7.6v.6" stroke-linecap="round" />
+      </svg>
+    </a>
+
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle && !(toggle as any).__bound) {
+    (toggle as any).__bound = true;
+    toggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        /* 无痕模式下忽略 */
+      }
+    });
+  }
+</script>

@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { asset } from '../../lib/assets';
+import { formatDate } from '../../lib/content';
+
+interface Props {
+  items: any[];
+  limit?: number;
+}
+
+const { items, limit } = Astro.props;
+const list = limit ? items.slice(0, limit) : items;
+---
+
+{
+  list.length === 0 ? (
+    <p class="empty">还没写。第一篇往往最难，先随便写点什么。</p>
+  ) : (
+    <div class="cards">
+      {list.map((entry) => {
+        const cover = asset(entry.data.cover);
+        return (
+          <a class="card reveal" href={`/articles/${entry.id}/`}>
+            {cover && (
+              <div class="card__media" transition:name={`cover-${entry.id}`}>
+                <Image src={cover} alt="" widths={[400, 800]} sizes="(max-width: 720px) 100vw, 380px" />
+              </div>
+            )}
+            <div class="card__body">
+              <h3 class="card__title">{entry.data.title}</h3>
+              {entry.data.description && <p class="card__desc">{entry.data.description}</p>}
+              <div class="card__meta">
+                <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+                {entry.data.tags?.length > 0 && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{entry.data.tags.slice(0, 2).join(' / ')}</span>
+                  </>
+                )}
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  )
+}

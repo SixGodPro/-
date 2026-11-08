@@ -1,0 +1,12 @@
+﻿node_modules/
+dist/
+.astro/
+.shots/
+.smoke-profile/
+*.log
+.env
+.DS_Store
+Thumbs.db
+
+# python
+__pycache__/
