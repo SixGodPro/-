@@ -27,17 +27,96 @@ if (!getModule(meta.slug)) throw new Error(`未知模块 ${meta.slug}`);
       {meta.title}
     </h1>
     <p class="hero__intro" style="font-size:var(--step-0);margin-top:var(--s-2)">{meta.subtitle}</p>
-    {tags.length > 0 && (
-      <div class="tags" style="margin-top:var(--s-3)">
-        {tags.map((t) => (
-          <span class="tag">{t}</span>
-        ))}
-      </div>
-    )}
-    <p class="detail-meta">共 {entries.length} 条</p>
+
+    {
+      tags.length > 0 && (
+        <div class="filter-bar" role="group" aria-label="按标签筛选">
+          {tags.map((t) => (
+            <button class="tag tag--btn" type="button" data-tag-btn={t} aria-pressed="false">
+              {t}
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    <p class="detail-meta" data-count data-total={entries.length}>
+      共 {entries.length} 条
+    </p>
   </section>
 
   <section class="wrap">
     <List items={entries} />
+    <p class="empty" data-filter-empty hidden></p>
   </section>
 </Base>
+
+<script>
+  // 标签筛选：纯前端，不重新请求页面。
+  // 事件挂在 document 上，ClientRouter 换页后无需重绑。
+  if (!(window as any).__filterBooted) {
+    (window as any).__filterBooted = true;
+
+    const sync = (activeTag: string | null) => {
+      const items = [...document.querySelectorAll<HTMLElement>('[data-tags]')];
+      let shown = 0;
+
+      for (const el of items) {
+        const tags = (el.dataset.tags || '').split(',').filter(Boolean);
+        const match = !activeTag || tags.includes(activeTag);
+        el.hidden = !match;
+        // 隐藏时别让入场动画占着位置
+        if (!match) el.classList.remove('reveal');
+        if (match) shown += 1;
+      }
+
+      const count = document.querySelector<HTMLElement>('[data-count]');
+      if (count) {
+        const total = count.dataset.total ?? String(items.length);
+        count.textContent = activeTag ? `筛选「${activeTag}」· ${shown} / ${total} 条` : `共 ${total} 条`;
+      }
+
+      const empty = document.querySelector<HTMLElement>('[data-filter-empty]');
+      if (empty) {
+        empty.hidden = shown > 0;
+        empty.textContent = shown === 0 ? '这个标签下暂时没有内容。' : '';
+      }
+    };
+
+    document.addEventListener('click', (event) => {
+      const btn = (event.target as HTMLElement)?.closest<HTMLElement>('[data-tag-btn]');
+      if (!btn) return;
+
+      const tag = btn.dataset.tagBtn ?? null;
+      const wasActive = btn.classList.contains('is-active');
+
+      document.querySelectorAll<HTMLElement>('[data-tag-btn]').forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+
+      if (wasActive) {
+        sync(null);
+        return;
+      }
+
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
+      sync(tag);
+    });
+  }
+
+  // 从详情页的标签链接跳过来时（/music/?tag=氛围），自动选中对应标签
+  const applyTagFromUrl = () => {
+    const tag = new URLSearchParams(location.search).get('tag');
+    if (!tag) return;
+    const btn = [...document.querySelectorAll<HTMLElement>('[data-tag-btn]')].find(
+      (b) => b.dataset.tagBtn === tag
+    );
+    if (btn && !btn.classList.contains('is-active')) btn.click();
+  };
+
+  document.addEventListener('astro:page-load', applyTagFromUrl);
+  if (document.readyState !== 'loading') applyTagFromUrl();
+  else document.addEventListener('DOMContentLoaded', applyTagFromUrl, { once: true });
+</script>

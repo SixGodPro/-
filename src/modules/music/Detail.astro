@@ -34,7 +34,9 @@ const next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
             <span aria-hidden="true">·</span>
             <span class="tags">
               {d.tags.map((t: string) => (
-                <span class="tag">{t}</span>
+                <a class="tag tag--btn" href={`/music/?tag=${encodeURIComponent(t)}`}>
+                  {t}
+                </a>
               ))}
             </span>
           </>

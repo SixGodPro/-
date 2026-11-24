@@ -13,7 +13,19 @@
     <div class="player__artist" data-el="artist">点一首听听</div>
   </div>
   <canvas class="player__viz" data-el="viz" width="192" height="56" aria-hidden="true"></canvas>
+  <button class="player__step" type="button" data-el="prev" aria-label="上一首">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18 5v14l-9-7 9-7Z" />
+      <rect x="5" y="5" width="2" height="14" rx="1" />
+    </svg>
+  </button>
   <button class="player__toggle" type="button" data-el="toggle" aria-label="播放或暂停">▶</button>
+  <button class="player__step" type="button" data-el="next" aria-label="下一首">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6 5v14l9-7-9-7Z" />
+      <rect x="17" y="5" width="2" height="14" rx="1" />
+    </svg>
+  </button>
   <div class="player__progress"><i data-el="bar"></i></div>
   <audio data-el="audio" preload="none"></audio>
 </div>
@@ -30,11 +42,16 @@
     const title = root.querySelector<HTMLElement>('[data-el="title"]')!;
     const artist = root.querySelector<HTMLElement>('[data-el="artist"]')!;
     const toggle = root.querySelector<HTMLButtonElement>('[data-el="toggle"]')!;
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-el="prev"]')!;
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-el="next"]')!;
     const bar = root.querySelector<HTMLElement>('[data-el="bar"]')!;
     const canvas = root.querySelector<HTMLCanvasElement>('[data-el="viz"]')!;
     const ctx2d = canvas.getContext('2d');
 
     let current: string | null = null;
+    /** 点歌时抓下来的播放列表快照。换页后 DOM 没了，但快照还在 */
+    let playlist: TrackMeta[] = [];
+    let index = -1;
     let ctx: AudioContext | null = null;
     let analyser: AnalyserNode | null = null;
     let source: MediaElementAudioSourceNode | null = null;
@@ -113,12 +130,32 @@
       cover.src = meta.cover;
       cover.alt = meta.title;
       root.dataset.visible = 'true';
+      root.dataset.single = String(playlist.length <= 1);
       markActive(meta.src);
       if (autoplay) {
         ensureAudioGraph();
         void ctx?.resume();
         audio.play().catch(() => setPlayingState(false));
       }
+    };
+
+    /** 从点击处所在的列表收集整个播放队列 */
+    const collectPlaylist = (target: HTMLElement, fallback: TrackMeta): TrackMeta[] => {
+      const list = target.closest<HTMLElement>('[data-track-list]');
+      if (!list) return [fallback];
+      const items = [...list.querySelectorAll<HTMLElement>('[data-track-src]')].map((el) => ({
+        src: el.dataset.trackSrc || '',
+        title: el.dataset.trackTitle || '未知曲目',
+        artist: el.dataset.trackArtist || '',
+        cover: el.dataset.trackCover || '',
+      }));
+      return items.length > 0 ? items : [fallback];
+    };
+
+    const step = (delta: number) => {
+      if (playlist.length === 0) return;
+      index = (index + delta + playlist.length) % playlist.length;
+      load(playlist[index]);
     };
 
     /* ---------- 事件：委托到 document，页面换了也不用重绑 ---------- */
@@ -144,8 +181,15 @@
         }
         return;
       }
+
+      playlist = collectPlaylist(target, meta);
+      index = playlist.findIndex((t) => t.src === meta.src);
+      if (index < 0) index = 0;
       load(meta);
     };
+
+    prevBtn.addEventListener('click', () => step(-1));
+    nextBtn.addEventListener('click', () => step(1));
 
     toggle.addEventListener('click', () => {
       if (!current) return;
@@ -160,7 +204,11 @@
 
     audio.addEventListener('play', () => setPlayingState(true));
     audio.addEventListener('pause', () => setPlayingState(false));
-    audio.addEventListener('ended', () => setPlayingState(false));
+    audio.addEventListener('ended', () => {
+      // 队列里还有下一首就接着放，否则回到停止态
+      if (playlist.length > 1) step(1);
+      else setPlayingState(false);
+    });
     audio.addEventListener('timeupdate', () => {
       const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
       bar.style.width = `${pct}%`;

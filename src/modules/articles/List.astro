@@ -20,10 +20,14 @@ const list = limit ? items.slice(0, limit) : items;
       {list.map((entry) => {
         const cover = asset(entry.data.cover);
         return (
-          <a class="card reveal" href={`/articles/${entry.id}/`}>
-            {cover && (
+          <a class="card reveal" href={`/articles/${entry.id}/`} data-tags={entry.data.tags.join(',')}>
+            {cover ? (
               <div class="card__media" transition:name={`cover-${entry.id}`}>
                 <Image src={cover} alt="" widths={[400, 800]} sizes="(max-width: 720px) 100vw, 380px" />
+              </div>
+            ) : (
+              <div class="card__media card__media--blank" aria-hidden="true">
+                <span>{entry.data.title.slice(0, 1)}</span>
               </div>
             )}
             <div class="card__body">

@@ -27,7 +27,11 @@ const hasBody = Boolean(entry.body?.trim());
       {d.tags?.length > 0 && (
         <>
           <span aria-hidden="true">·</span>
-          <span class="tags">{d.tags.map((t: string) => <span class="tag">{t}</span>)}</span>
+          <span class="tags">
+            {d.tags.map((t: string) => (
+              <a class="tag tag--btn" href={`/movies/?tag=${encodeURIComponent(t)}`}>{t}</a>
+            ))}
+          </span>
         </>
       )}
     </div>

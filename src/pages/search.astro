@@ -1,0 +1,178 @@
+---
+import Base from '../layouts/Base.astro';
+import { allModules } from '../modules/registry';
+import { getPublished, formatDate } from '../lib/content';
+
+/**
+ * 搜索索引在构建时生成，内联进页面。
+ * 条目少的时候（几百条以内）这样最省事：不用请求、不用服务端。
+ * 以后条目上千，把 index 挪成独立 JSON 文件 + 懒加载即可。
+ */
+
+type IndexItem = {
+  title: string;
+  url: string;
+  type: string;
+  glyph: string;
+  tags: string[];
+  text: string;
+  date: string;
+};
+
+const items: IndexItem[] = [];
+
+for (const meta of allModules) {
+  const entries = await getPublished(meta.slug as any);
+  for (const entry of entries) {
+    const d = entry.data as any;
+    items.push({
+      title: d.title,
+      url: `/${meta.slug}/${entry.id}/`,
+      type: meta.title,
+      glyph: meta.glyph,
+      tags: d.tags ?? [],
+      text: [d.note, d.description, d.artist, d.medium, d.director].filter(Boolean).join(' · '),
+      date: formatDate(d.date),
+    });
+  }
+}
+
+items.sort((a, b) => b.date.localeCompare(a.date));
+
+// </script> 会截断内联脚本，转义掉尖括号
+const indexJson = JSON.stringify(items).replace(/</g, '\\u003c');
+---
+
+<Base title="查找" description={`在 ${items.length} 条收藏里找东西`}>
+  <section class="wrap hero" style="padding-bottom:var(--s-5)">
+    <p class="hero__eyebrow">查找</p>
+    <h1 class="hero__title" style="font-size:var(--step-4)">找点<em>什么</em></h1>
+    <p class="hero__intro" style="font-size:var(--step-0)">
+      标题、标签、备注都能搜。多个词用空格隔开，会按“都要命中”来筛。
+    </p>
+    <div style="margin-top:var(--s-4)">
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="试试「氛围」「随笔」或者某个名字…"
+        autocomplete="off"
+        aria-label="搜索站内内容"
+      />
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="detail-meta" id="search-hint" data-total={items.length}>
+      共 {items.length} 条收藏，输入关键词开始筛选
+    </p>
+    <div class="results" id="search-results"></div>
+    <p class="empty" id="search-empty" hidden>没有匹配的内容。换一个词试试。</p>
+  </section>
+
+  <script type="application/json" id="search-index" set:html={indexJson} />
+</Base>
+
+<script>
+  type IndexItem = {
+    title: string;
+    url: string;
+    type: string;
+    glyph: string;
+    tags: string[];
+    text: string;
+    date: string;
+  };
+
+  const bootSearch = () => {
+    const input = document.getElementById('search-input') as HTMLInputElement | null;
+    const list = document.getElementById('search-results');
+    const hint = document.getElementById('search-hint');
+    const empty = document.getElementById('search-empty');
+    const dataEl = document.getElementById('search-index');
+    if (!input || !list || !hint || !dataEl) return;
+
+    let index: IndexItem[] = [];
+    try {
+      index = JSON.parse(dataEl.textContent || '[]');
+    } catch {
+      return;
+    }
+
+    const total = index.length;
+
+    const render = (items: IndexItem[], terms: string[]) => {
+      list.replaceChildren();
+
+      for (const item of items.slice(0, 60)) {
+        const a = document.createElement('a');
+        a.className = 'result';
+        a.href = item.url;
+
+        const type = document.createElement('span');
+        type.className = 'result__type';
+        type.textContent = `${item.glyph} ${item.type}`;
+
+        const body = document.createElement('span');
+        body.className = 'result__body';
+
+        const title = document.createElement('span');
+        title.className = 'result__title';
+        title.textContent = item.title;
+
+        const meta = document.createElement('span');
+        meta.className = 'result__meta';
+        meta.textContent = [item.date, ...item.tags.slice(0, 3)].join(' · ');
+
+        body.append(title, meta);
+        a.append(type, body);
+        list.append(a);
+      }
+
+      if (hint) {
+        hint.textContent =
+          terms.length === 0
+            ? `共 ${total} 条收藏，输入关键词开始筛选`
+            : `找到 ${items.length} 条`;
+      }
+      if (empty) empty.hidden = items.length > 0;
+    };
+
+    const run = () => {
+      const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const hits =
+        terms.length === 0
+          ? index
+          : index.filter((item) => {
+              const hay = [
+                item.title,
+                item.type,
+                item.tags.join(' '),
+                item.text,
+                item.date,
+              ]
+                .join(' ')
+                .toLowerCase();
+              return terms.every((t) => hay.includes(t));
+            });
+      render(hits, terms);
+    };
+
+    input.addEventListener('input', run);
+    render(index, []);
+
+    // 从别的页面带 ?q= 过来时自动填上
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+      input.value = q;
+      run();
+    }
+  };
+
+  document.addEventListener('astro:page-load', bootSearch);
+  if (!(window as any).__searchBooted) {
+    (window as any).__searchBooted = true;
+    if (document.readyState !== 'loading') bootSearch();
+    else document.addEventListener('DOMContentLoaded', bootSearch, { once: true });
+  }
+</script>

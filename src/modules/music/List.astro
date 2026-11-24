@@ -16,13 +16,13 @@ const list = limit ? items.slice(0, limit) : items;
   list.length === 0 ? (
     <p class="empty">还没放歌。把音频放进 public/audio/，再在 src/content/music/ 里登记一首。</p>
   ) : (
-    <div class="tracks">
+    <div class="tracks" data-track-list>
       {list.map((entry) => {
         const d = entry.data;
         const cover = asset(d.cover);
         const coverUrl = cover?.src ?? '';
         return (
-          <div class="track reveal">
+          <div class="track reveal" data-tags={d.tags.join(',')}>
             <button
               class="track__cover"
               type="button"

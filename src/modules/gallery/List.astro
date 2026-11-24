@@ -17,6 +17,7 @@ const tiles = (limit ? items.slice(0, limit) : items).flatMap((entry) =>
     title: entry.data.title,
     year: entry.data.year ?? '',
     href: `/gallery/${entry.id}/`,
+    tags: (entry.data.tags ?? []).join(','),
   }))
 );
 ---
@@ -37,6 +38,7 @@ const tiles = (limit ? items.slice(0, limit) : items).flatMap((entry) =>
               data-full={t.src.src}
               data-caption={t.title}
               data-href={t.href}
+              data-tags={t.tags}
               aria-label={`放大查看 ${t.title}`}
             >
               <Image

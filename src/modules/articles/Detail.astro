@@ -33,7 +33,9 @@ const toc = (headings ?? []).filter((h: any) => h.depth === 2).slice(0, 8);
             <span aria-hidden="true">·</span>
             <span class="tags">
               {entry.data.tags.map((t: string) => (
-                <span class="tag">{t}</span>
+                <a class="tag tag--btn" href={`/articles/?tag=${encodeURIComponent(t)}`}>
+                  {t}
+                </a>
               ))}
             </span>
           </>
@@ -52,10 +54,10 @@ const toc = (headings ?? []).filter((h: any) => h.depth === 2).slice(0, 8);
 
   {
     toc.length >= 2 && (
-      <nav style="margin-bottom:var(--s-5);display:flex;flex-direction:column;gap:0.3rem" aria-label="目录">
+      <nav class="toc" aria-label="目录" data-toc>
         {toc.map((h: any) => (
-          <a href={`#${h.slug}`} style="font-size:var(--step--1);color:var(--muted)">
-            · {h.text}
+          <a href={`#${h.slug}`} data-toc-link={h.slug}>
+            {h.text}
           </a>
         ))}
       </nav>
@@ -71,3 +73,45 @@ const toc = (headings ?? []).filter((h: any) => h.depth === 2).slice(0, 8);
     <span>{older ? <a href={`/articles/${older.id}/`}>{older.data.title} →</a> : null}</span>
   </nav>
 </article>
+
+<script>
+  // 目录跟随滚动高亮：读文章标题的当前位置，反查对应目录项。
+  // 换页后 DOM 是新的，所以挂在 astro:page-load 上重建观察器。
+  const initToc = () => {
+    const toc = document.querySelector('[data-toc]');
+    if (!toc) return;
+
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+    const headings = links
+      .map((a) => document.getElementById(a.dataset.tocLink || ''))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (headings.length === 0) return;
+
+    let active = -1;
+    const setActive = (i: number) => {
+      if (i === active) return;
+      active = i;
+      links.forEach((a, n) => a.classList.toggle('is-active', n === i));
+    };
+
+    const onScroll = () => {
+      // 标题越过视口上方 25% 就算"当前这一节"
+      const line = window.innerHeight * 0.25;
+      let idx = 0;
+      for (let i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top <= line) idx = i;
+      }
+      setActive(idx);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  };
+
+  document.addEventListener('astro:page-load', initToc);
+  if (!(window as any).__tocBooted) {
+    (window as any).__tocBooted = true;
+    if (document.readyState !== 'loading') initToc();
+    else document.addEventListener('DOMContentLoaded', initToc, { once: true });
+  }
+</script>
