@@ -2,13 +2,38 @@
 import { site } from '../site.config';
 
 const year = new Date().getFullYear();
+const hasIcp = Boolean(site.icp);
+const hasPolice = Boolean(site.police);
 ---
 
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
     <p>© {year} {site.author}　·　{site.tagline}</p>
-    <div class="socials">
-      {site.socials.map((s) => <a href={s.href} rel="noopener">{s.label}</a>)}
+    <div class="site-footer__right">
+      {
+        (hasIcp || hasPolice) && (
+          <p class="site-footer__beian">
+            {hasIcp && (
+              <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+                {site.icp}
+              </a>
+            )}
+            {hasIcp && hasPolice && <span aria-hidden="true">　</span>}
+            {hasPolice && (
+              <a
+                href="https://beian.mps.gov.cn/#/query/webSearch"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {site.police}
+              </a>
+            )}
+          </p>
+        )
+      }
+      <div class="socials">
+        {site.socials.map((s) => <a href={s.href} rel="noopener">{s.label}</a>)}
+      </div>
     </div>
   </div>
 </footer>

@@ -15,6 +15,13 @@ export const site = {
   lang: 'zh-CN',
   /** 联系方式：只放邮箱，不放手机号 */
   email: 'hello@example.com',
+  /**
+   * ICP 备案号，备案通过后填在这里（形如「沪ICP备2026000000号-1」）。
+   * 留空则页脚不显示，避免备案没下来就先挂个假的。
+   */
+  icp: '',
+  /** 公安联网备案号，同样留空则不显示 */
+  police: '',
   socials: [
     { label: 'GitHub', href: 'https://github.com/' },
     { label: '邮箱', href: 'mailto:hello@example.com' },
@@ -22,3 +29,4 @@ export const site = {
 } as const;
 
 export type Site = typeof site;
+
