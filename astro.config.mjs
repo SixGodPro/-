@@ -2,9 +2,12 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// 上线前把 site 换成真实域名即可（sitemap / RSS 会用到）
+// site 必须是最终对外域名：sitemap、RSS、canonical 都靠它生成绝对地址。
+// 换域名时只改这一行，然后重新 build。
+const SITE = 'https://sixgodpro.top';
+
 export default defineConfig({
-  site: 'https://example.com',
+  site: SITE,
   integrations: [sitemap()],
   devToolbar: { enabled: false },
   build: {
