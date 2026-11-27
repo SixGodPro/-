@@ -23,6 +23,7 @@ export const site = {
   /** 公安联网备案号，同样留空则不显示 */
   police: '',
   socials: [
+    { label: 'GitHub', href: 'https://github.com/SixGodPro' },
     { label: '邮箱', href: 'mailto:359196506@qq.com' },
   ],
 } as const;
