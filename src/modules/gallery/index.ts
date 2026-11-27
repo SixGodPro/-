@@ -2,6 +2,7 @@ import type { ModuleMeta } from '../registry';
 
 const meta: ModuleMeta = {
   slug: 'gallery',
+  en: 'Gallery',
   title: '看的',
   subtitle: '画过的、截下的、做出来的',
   glyph: '◒',

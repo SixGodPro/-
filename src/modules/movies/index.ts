@@ -2,6 +2,7 @@ import type { ModuleMeta } from '../registry';
 
 const meta: ModuleMeta = {
   slug: 'movies',
+  en: 'Films',
   title: '看的片',
   subtitle: '重看过三遍以上的，才有资格放上来',
   glyph: '▷',

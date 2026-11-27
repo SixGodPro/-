@@ -2,6 +2,7 @@ import type { ModuleMeta } from '../registry';
 
 const meta: ModuleMeta = {
   slug: 'music',
+  en: 'Music',
   title: '听的',
   subtitle: '反复播放的那些，每首后面都有一段日子',
   glyph: '♪',

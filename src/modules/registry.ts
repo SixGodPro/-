@@ -13,6 +13,7 @@ export type ModuleMeta = {
   /** URL 段，如 'music' → /music */
   slug: string;
   /** 导航上显示的名字 */
+  en: string;
   title: string;
   /** 列表页副标题 */
   subtitle: string;
@@ -39,6 +40,7 @@ const detailFiles = import.meta.glob<{ default: any }>('./*/Detail.astro', { eag
 function assertMeta(m: ModuleMeta, path: string): ModuleMeta {
   const required: (keyof ModuleMeta)[] = [
     'slug',
+    'en',
     'title',
     'subtitle',
     'glyph',

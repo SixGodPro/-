@@ -15,7 +15,9 @@ const sections = await Promise.all(
 
 <Base>
   <section class="wrap hero">
-    <p class="hero__eyebrow">{site.author}</p>
+    <p class="hero__eyebrow">
+      <span data-now>今天</span>
+    </p>
     <h1 class="hero__title">
       把喜欢的东西<br /><em>安静地</em>放在这里
     </h1>
@@ -35,6 +37,7 @@ const sections = await Promise.all(
       <section class="wrap section">
         <div class="section__head">
           <div>
+            <p class="section__en">{meta.en}</p>
             <h2 class="section__title">
               <span class="section__glyph" aria-hidden="true">{meta.glyph}</span>
               {meta.title}
@@ -52,3 +55,26 @@ const sections = await Promise.all(
     ))
   }
 </Base>
+
+<script>
+  // 首屏的"此刻"：日期 + 星期 + 时间，每 30 秒刷新一次
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const weekday = ['日', '一', '二', '三', '四', '五', '六'];
+
+  const tick = () => {
+    const el = document.querySelector<HTMLElement>('[data-now]');
+    if (!el) return;
+    const d = new Date();
+    el.textContent = `${d.getMonth() + 1} 月 ${d.getDate()} 日 · 星期${weekday[d.getDay()]} · ${pad(
+      d.getHours()
+    )}:${pad(d.getMinutes())}`;
+  };
+
+  document.addEventListener('astro:page-load', tick);
+  if (!(window as any).__clockBooted) {
+    (window as any).__clockBooted = true;
+    if (document.readyState !== 'loading') tick();
+    else document.addEventListener('DOMContentLoaded', tick, { once: true });
+    setInterval(tick, 30000);
+  }
+</script>

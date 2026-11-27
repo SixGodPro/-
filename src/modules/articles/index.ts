@@ -2,6 +2,7 @@ import type { ModuleMeta } from '../registry';
 
 const meta: ModuleMeta = {
   slug: 'articles',
+  en: 'Journal',
   title: '写的',
   subtitle: '不成体系的记录，想到哪写到哪',
   glyph: '✎',
