@@ -14,17 +14,16 @@ export const site = {
   author: 'SixGodPro',
   lang: 'zh-CN',
   /** 联系方式：只放邮箱，不放手机号 */
-  email: 'hello@example.com',
+  email: '359196506@qq.com',
   /**
    * ICP 备案号，备案通过后填在这里（形如「沪ICP备2026000000号-1」）。
    * 留空则页脚不显示，避免备案没下来就先挂个假的。
    */
-  icp: '',
+  icp: '鄂ICP备2026071254号-1',
   /** 公安联网备案号，同样留空则不显示 */
   police: '',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: '邮箱', href: 'mailto:hello@example.com' },
+    { label: '邮箱', href: 'mailto:359196506@qq.com' },
   ],
 } as const;
 
