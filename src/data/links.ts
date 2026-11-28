@@ -7,7 +7,10 @@ export type SiteLink = {
   title: string;
   en: string;
   href: string;
-  glyph: string;
+  /** public/icons/ 下的文件名（不含 .svg），用 CSS mask 染色 */
+  icon?: string;
+  /** 没有图标资源时用这个字符兜底 */
+  glyph?: string;
   /** 外部链接会在新标签打开 */
   external?: boolean;
 };
@@ -15,27 +18,69 @@ export type SiteLink = {
 /** 站点入口：一排 5 个 × 2 行，共 10 个 */
 export const siteLinks: SiteLink[] = [
   { title: '个人主页', en: 'Home', href: '/', glyph: '主' },
-  { title: 'Bilibili', en: 'Video', href: 'https://space.bilibili.com/263149999', glyph: 'B', external: true },
-  { title: '知乎', en: 'Zhihu', href: 'https://www.zhihu.com/people/liu-shen-pro', glyph: '知', external: true },
-  { title: '网易云', en: 'Music', href: 'https://music.163.com/#/user/home?id=577573115', glyph: '网', external: true },
-  { title: '酷安', en: 'Coolapk', href: 'https://www.coolapk.com/u/1847168', glyph: '酷', external: true },
-  { title: 'osu!', en: 'Rhythm', href: 'https://osu.ppy.sh/users/14731922', glyph: 'O', external: true },
-  { title: 'Malody', en: 'Rhythm', href: 'https://m.mugzone.net/accounts/user/536471', glyph: 'M', external: true },
+  {
+    title: 'Bilibili',
+    en: 'Video',
+    href: 'https://space.bilibili.com/263149999',
+    icon: 'bilibili',
+    external: true,
+  },
+  {
+    title: '知乎',
+    en: 'Zhihu',
+    href: 'https://www.zhihu.com/people/liu-shen-pro',
+    icon: 'zhihu',
+    external: true,
+  },
+  {
+    title: '网易云',
+    en: 'Music',
+    href: 'https://music.163.com/#/user/home?id=577573115',
+    icon: 'neteasecloudmusic',
+    external: true,
+  },
+  {
+    title: '酷安',
+    en: 'Coolapk',
+    href: 'https://www.coolapk.com/u/1847168',
+    glyph: '酷',
+    external: true,
+  },
+  {
+    title: 'osu!',
+    en: 'Rhythm',
+    href: 'https://osu.ppy.sh/users/14731922',
+    icon: 'osu',
+    external: true,
+  },
+  {
+    title: 'Malody',
+    en: 'Rhythm',
+    href: 'https://m.mugzone.net/accounts/user/536471',
+    glyph: 'M',
+    external: true,
+  },
   {
     title: '百度贴吧',
     en: 'Tieba',
     href: 'https://tieba.baidu.com/home/main?id=tb.1.845ea33a.PWF5kHW7KDVbJscsuRSoWw&fr=personpage',
-    glyph: '贴',
+    icon: 'baidu',
     external: true,
   },
   {
     title: 'Steam',
     en: 'Games',
     href: 'https://steamcommunity.com/profiles/76561198907999582/',
-    glyph: 'S',
+    icon: 'steam',
     external: true,
   },
-  { title: 'GitHub', en: 'Code', href: 'https://github.com/SixGodPro', glyph: 'G', external: true },
+  {
+    title: 'GitHub',
+    en: 'Code',
+    href: 'https://github.com/SixGodPro',
+    icon: 'github',
+    external: true,
+  },
 ];
 
 export type Friend = {

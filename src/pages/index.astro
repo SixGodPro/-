@@ -29,14 +29,11 @@ const MusicList = ListComponent('music');
     <div class="stage__veil" aria-hidden="true"></div>
     <div class="stage__glow" aria-hidden="true"></div>
     <div class="stage__inner wrap">
+      <h1 class="sr-only">六神Pro 的旅行记忆</h1>
       <p class="stage__meta"><span data-date>11 月 28 日 · 星期六</span></p>
       <div class="stage__clock" aria-label="当前时间">
         <span data-clock>23:25</span>
       </div>
-      <h1 class="stage__title">
-        把喜欢的东西<br /><em>安静地</em>放在这里
-      </h1>
-      <p class="stage__sub">A Place No One Has Found</p>
       <p class="stage__scroll">向下滚动，随处逛逛 ↓</p>
     </div>
   </section>
@@ -56,7 +53,15 @@ const MusicList = ListComponent('music');
             target={l.external ? '_blank' : undefined}
             rel={l.external ? 'noopener noreferrer' : undefined}
           >
-            <span class="link-card__glyph" aria-hidden="true">{l.glyph}</span>
+            {l.icon ? (
+              <span
+                class="link-card__icon"
+                style={`--icon: url('/icons/${l.icon}.svg')`}
+                aria-hidden="true"
+              />
+            ) : (
+              <span class="link-card__glyph" aria-hidden="true">{l.glyph}</span>
+            )}
             <span class="link-card__body">
               <span class="link-card__title">{l.title}</span>
               <span class="link-card__en">{l.en}</span>
