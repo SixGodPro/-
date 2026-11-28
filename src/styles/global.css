@@ -1265,7 +1265,7 @@ main {
    ========================================================================== */
 .stage {
   position: relative;
-  min-height: calc(100vh - 64px);
+  min-height: 100vh;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -1646,4 +1646,127 @@ main {
 /* 首屏去掉标语后，时钟与滚动提示之间的间距 */
 .stage__clock {
   margin-bottom: var(--s-5);
+}
+
+/* ==========================================================================
+   全页背景：固定不动，内容浮在上面
+   ========================================================================== */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.page-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+.page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(6, 8, 12, 0.58);
+}
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   导航：去掉通栏黑条，改成悬浮胶囊
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 40;
+  background: none;
+  border: none;
+  backdrop-filter: none;
+  padding-inline: var(--s-3);
+  margin-bottom: -64px;
+}
+.site-header[data-scrolled='true'] {
+  border-bottom-color: transparent;
+}
+.site-header__inner {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  height: 52px;
+  padding-inline: var(--s-4);
+  gap: var(--s-3);
+  border-radius: 999px;
+  background: color-mix(in srgb, #0a0d14 62%, transparent);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid color-mix(in srgb, #ffffff 12%, transparent);
+  box-shadow: 0 14px 40px -22px rgba(0, 0, 0, 0.9);
+}
+@media (max-width: 720px) {
+  .site-header {
+    padding-inline: var(--s-2);
+  }
+  .site-header__inner {
+    height: 46px;
+    padding-inline: var(--s-3);
+    gap: var(--s-2);
+  }
+}
+
+/* ==========================================================================
+   内容卡片：毛玻璃，让背景透上来
+   ========================================================================== */
+/* 注意：这里不能加 backdrop-filter。配合 fixed 背景层时，浏览器会让卡片内的
+   文字整段不绘制（图标因为用 mask 反倒还能显示）。用实色背景替代。 */
+.link-card,
+.friend-card,
+.article-row {
+  background: color-mix(in srgb, #0b0e15 78%, transparent);
+  border-color: color-mix(in srgb, #ffffff 14%, transparent);
+}
+
+/* 区块留白：内容区与背景之间 */
+.section {
+  padding-block: var(--s-7);
+}
+
+/* 首屏内容随滚动淡出，衔接更顺 */
+@supports (animation-timeline: scroll()) {
+  .stage__inner {
+    animation: stage-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 55vh;
+  }
+  @keyframes stage-out {
+    to {
+      opacity: 0;
+      transform: translateY(-40px);
+    }
+  }
+}
+
+/* 关键修复：背景和遮罩是 fixed + z-index:0，会盖在普通流内容之上。
+   给内容块显式抬到 z-index:1，排除背景层本身。 */
+main > *:not(.page-bg):not(.page-veil) {
+  position: relative;
+  z-index: 1;
+}
+
+/* 音乐列表项在背景图上需要底色 */
+.track {
+  background: color-mix(in srgb, #0b0e15 62%, transparent);
+  border: 1px solid color-mix(in srgb, #ffffff 10%, transparent);
+  backdrop-filter: none;
+}
+.track:hover {
+  background: color-mix(in srgb, #12161f 78%, transparent);
+  border-color: color-mix(in srgb, #ffffff 18%, transparent);
+}
+.track.is-active {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }

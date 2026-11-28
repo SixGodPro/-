@@ -9,7 +9,8 @@ import { writeFile } from 'node:fs/promises';
 const url = process.argv[2] ?? 'http://localhost:4321/';
 const width = Number(process.argv[3] ?? 1440);
 const height = Number(process.argv[4] ?? 900);
-const shotPath = process.argv[5];
+const positionalArgs = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const shotPath = positionalArgs[3];
 const full = process.argv.includes('--full');
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const PORT = 9377 + Math.floor(Math.random() * 200);
@@ -18,7 +19,7 @@ const proc = spawn(
   EDGE,
   [
     '--headless=new',
-    '--disable-gpu',
+    '--use-angle=swiftshader',
     '--no-first-run',
     '--no-default-browser-check',
     `--remote-debugging-port=${PORT}`,
@@ -125,7 +126,21 @@ const report = await evaluate(`(() => {
 
 console.log(JSON.stringify({ url, viewport: `${width}x${height}`, ...report, logs }, null, 2));
 
+// --eval=<expr> 打印任意表达式的结果，排查样式用
+const evalArg = process.argv.find((a) => a.startsWith('--eval='));
+if (evalArg) {
+  const r = await evaluate(evalArg.slice(7));
+  console.log('EVAL:', JSON.stringify(r, null, 2));
+}
+
 if (shotPath) {
+  // --scroll=N：按真实视口滚到指定位置再截，避免 fixed 背景在超长视口下失真
+  const scrollArg = process.argv.find((a) => a.startsWith('--scroll='));
+  if (scrollArg) {
+    const y = Number(scrollArg.split('=')[1]) || 0;
+    await evaluate(`window.scrollTo(0, ${y}); true`);
+    await sleep(700);
+  }
   const params = full ? { format: 'png', captureBeyondViewport: true } : { format: 'png' };
   if (full) {
     const { cssContentSize } = await send('Page.getLayoutMetrics', {}, sessionId);

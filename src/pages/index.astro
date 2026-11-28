@@ -18,15 +18,16 @@ const MusicList = ListComponent('music');
 
 <Base>
   <!-- 全屏首屏 -->
+  {
+    heroBg && (
+      <div class="page-bg" aria-hidden="true">
+        <Image src={heroBg} alt="" widths={[1280, 1920]} sizes="100vw" quality={72} />
+      </div>
+    )
+  }
+  <div class="page-veil" aria-hidden="true"></div>
+
   <section class="stage">
-    {
-      heroBg && (
-        <div class="stage__bg" aria-hidden="true">
-          <Image src={heroBg} alt="" widths={[1280, 1920]} sizes="100vw" quality={70} />
-        </div>
-      )
-    }
-    <div class="stage__veil" aria-hidden="true"></div>
     <div class="stage__glow" aria-hidden="true"></div>
     <div class="stage__inner wrap">
       <h1 class="sr-only">六神Pro 的旅行记忆</h1>
