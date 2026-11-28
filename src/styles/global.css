@@ -1373,7 +1373,7 @@ main {
 /* 站点入口 3 列网格 */
 .link-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--s-2);
 }
 @media (max-width: 860px) {
@@ -1583,8 +1583,8 @@ main {
   background:
     linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--bg) 42%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 80%, transparent) 55%,
+      color-mix(in srgb, var(--bg) 26%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 68%, transparent) 62%,
       var(--bg) 100%
     );
 }

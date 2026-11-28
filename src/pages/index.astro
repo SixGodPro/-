@@ -11,7 +11,7 @@ const music = await getPublished('music');
 const articles = await getPublished('articles');
 
 // 首屏背景：用现成的一张抽象图，换成自己的画时改这里
-const heroBg = asset('art-05.jpg');
+const heroBg = asset('hero-station.jpg');
 
 const MusicList = ListComponent('music');
 ---
@@ -50,7 +50,12 @@ const MusicList = ListComponent('music');
     <div class="link-grid">
       {
         siteLinks.map((l) => (
-          <a class="link-card" href={l.href}>
+          <a
+            class="link-card"
+            href={l.href}
+            target={l.external ? '_blank' : undefined}
+            rel={l.external ? 'noopener noreferrer' : undefined}
+          >
             <span class="link-card__glyph" aria-hidden="true">{l.glyph}</span>
             <span class="link-card__body">
               <span class="link-card__title">{l.title}</span>
