@@ -1,73 +1,156 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../site.config';
-import { homeModules, ListComponent } from '../modules/registry';
-import { getPublished } from '../lib/content';
+import { siteLinks, friends } from '../data/links';
+import { getPublished, formatDate } from '../lib/content';
+import { ListComponent } from '../modules/registry';
+import { asset } from '../lib/assets';
+import { Image } from 'astro:assets';
 
-const sections = await Promise.all(
-  homeModules.map(async (meta) => ({
-    meta,
-    entries: await getPublished(meta.slug as any),
-    List: ListComponent(meta.slug),
-  }))
-);
+const music = await getPublished('music');
+const articles = await getPublished('articles');
+
+// 首屏背景：用现成的一张抽象图，换成自己的画时改这里
+const heroBg = asset('art-05.jpg');
+
+const MusicList = ListComponent('music');
 ---
 
 <Base>
-  <section class="wrap hero">
-    <p class="hero__eyebrow">
-      <span data-now>今天</span>
-    </p>
-    <h1 class="hero__title">
-      把喜欢的东西<br /><em>安静地</em>放在这里
-    </h1>
-    <p class="hero__intro">{site.intro}</p>
-    <div class="hero__actions">
-      {homeModules.map((m) => (
-        <a class="btn" href={`/${m.slug}/`}>
-          <span aria-hidden="true">{m.glyph}</span>
-          {m.title}
-        </a>
-      ))}
+  <!-- 全屏首屏 -->
+  <section class="stage">
+    {
+      heroBg && (
+        <div class="stage__bg" aria-hidden="true">
+          <Image src={heroBg} alt="" widths={[1280, 1920]} sizes="100vw" quality={70} />
+        </div>
+      )
+    }
+    <div class="stage__veil" aria-hidden="true"></div>
+    <div class="stage__glow" aria-hidden="true"></div>
+    <div class="stage__inner wrap">
+      <p class="stage__meta"><span data-date>11 月 28 日 · 星期六</span></p>
+      <div class="stage__clock" aria-label="当前时间">
+        <span data-clock>23:25</span>
+      </div>
+      <h1 class="stage__title">
+        把喜欢的东西<br /><em>安静地</em>放在这里
+      </h1>
+      <p class="stage__sub">A Place No One Has Found</p>
+      <p class="stage__scroll">向下滚动，随处逛逛 ↓</p>
     </div>
   </section>
 
+  <!-- 站点入口 -->
+  <section class="wrap section">
+    <header class="block-head">
+      <p class="block-head__en">Site</p>
+      <h2 class="block-head__title">站点入口</h2>
+    </header>
+    <div class="link-grid">
+      {
+        siteLinks.map((l) => (
+          <a class="link-card" href={l.href}>
+            <span class="link-card__glyph" aria-hidden="true">{l.glyph}</span>
+            <span class="link-card__body">
+              <span class="link-card__title">{l.title}</span>
+              <span class="link-card__en">{l.en}</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 音乐盒 -->
+  <section class="wrap section">
+    <header class="block-head">
+      <p class="block-head__en">Music</p>
+      <h2 class="block-head__title">音乐盒</h2>
+      <a class="block-head__more" href="/music/">全部 →</a>
+    </header>
+    <MusicList items={music} limit={8} />
+  </section>
+
+  <!-- 朋友们 -->
   {
-    sections.map(({ meta, entries, List }) => (
+    friends.length > 0 && (
       <section class="wrap section">
-        <div class="section__head">
-          <div>
-            <p class="section__en">{meta.en}</p>
-            <h2 class="section__title">
-              <span class="section__glyph" aria-hidden="true">{meta.glyph}</span>
-              {meta.title}
-            </h2>
-            <p class="section__sub">{meta.subtitle}</p>
-          </div>
-          {entries.length > 0 && (
-            <a class="section__more" href={`/${meta.slug}/`}>
-              全部 {entries.length} 条 →
+        <header class="block-head">
+          <p class="block-head__en">Friends</p>
+          <h2 class="block-head__title">我的朋友们</h2>
+        </header>
+        <div class="friend-grid">
+          {friends.map((f) => (
+            <a class="friend-card" href={f.href}>
+              <span class="friend-card__avatar" aria-hidden="true">
+                {f.name.slice(0, 1)}
+              </span>
+              <span class="friend-card__body">
+                <span class="friend-card__name">{f.name}</span>
+                <span class="friend-card__desc">{f.desc}</span>
+              </span>
             </a>
-          )}
+          ))}
         </div>
-        <List items={entries} limit={meta.homepageLimit} />
       </section>
-    ))
+    )
   }
+
+  <!-- 精选文章 -->
+  <section class="wrap section">
+    <header class="block-head">
+      <p class="block-head__en">Articles</p>
+      <h2 class="block-head__title">精选文章</h2>
+      <a class="block-head__more" href="/articles/">全部 {articles.length} 篇 →</a>
+    </header>
+    <div class="article-list">
+      {
+        articles.map((a) => {
+          const cover = asset(a.data.cover);
+          return (
+            <a class="article-row" href={`/articles/${a.id}/`}>
+              <span class="article-row__thumb">
+                {cover ? (
+                  <Image src={cover} alt="" widths={[300, 600]} sizes="200px" />
+                ) : (
+                  <span class="article-row__ph" aria-hidden="true">
+                    {a.data.title.slice(0, 1)}
+                  </span>
+                )}
+              </span>
+              <span class="article-row__body">
+                <span class="article-row__meta">
+                  {(a.data.tags ?? [])[0] ?? '随笔'} · {formatDate(a.data.date)}
+                </span>
+                <span class="article-row__title">{a.data.title}</span>
+                {a.data.description && (
+                  <span class="article-row__desc">{a.data.description}</span>
+                )}
+              </span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
 </Base>
 
 <script>
-  // 首屏的"此刻"：日期 + 星期 + 时间，每 30 秒刷新一次
   const pad = (n: number) => String(n).padStart(2, '0');
   const weekday = ['日', '一', '二', '三', '四', '五', '六'];
 
   const tick = () => {
-    const el = document.querySelector<HTMLElement>('[data-now]');
-    if (!el) return;
+    const dateEl = document.querySelector<HTMLElement>('[data-date]');
+    const clockEl = document.querySelector<HTMLElement>('[data-clock]');
+    if (!dateEl && !clockEl) return;
     const d = new Date();
-    el.textContent = `${d.getMonth() + 1} 月 ${d.getDate()} 日 · 星期${weekday[d.getDay()]} · ${pad(
-      d.getHours()
-    )}:${pad(d.getMinutes())}`;
+    if (dateEl) {
+      dateEl.textContent = `${d.getMonth() + 1} 月 ${d.getDate()} 日 · 星期${weekday[d.getDay()]}`;
+    }
+    if (clockEl) {
+      clockEl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
   };
 
   document.addEventListener('astro:page-load', tick);
