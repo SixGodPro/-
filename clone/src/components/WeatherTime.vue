@@ -10,12 +10,18 @@
 
     <div class="clock-line" role="timer" aria-live="off" :aria-label="timeText">
       <template v-if="ambient">
-        <span class="clock-number" aria-hidden="true">{{ timeText.slice(0, 2) }}</span>
+        <span class="clock-number" aria-hidden="true">
+          <span class="clock-ghost">88</span>
+          <span class="clock-live">{{ timeText.slice(0, 2) }}</span>
+        </span>
         <span class="clock-separator" aria-hidden="true">
           <span class="clock-dot"></span>
           <span class="clock-dot"></span>
         </span>
-        <span class="clock-number" aria-hidden="true">{{ timeText.slice(3, 5) }}</span>
+        <span class="clock-number" aria-hidden="true">
+          <span class="clock-ghost">88</span>
+          <span class="clock-live">{{ timeText.slice(3, 5) }}</span>
+        </span>
       </template>
       <template v-else>{{ timeText }}</template>
     </div>
@@ -318,7 +324,7 @@ const { weather, loading, error, weatherIconName, retryWeather } = useWeather()
   align-items: center;
   font-family: 'DSEG7', monospace;
   letter-spacing: 0.02em;
-  font-size: clamp(6.5rem, 10.5vw, 11rem);
+  font-size: clamp(4.2rem, 7vw, 7.4rem);
   font-weight: 300;
   font-variant-numeric: lining-nums tabular-nums;
   line-height: 1;
@@ -334,11 +340,22 @@ const { weather, loading, error, weatherIconName, retryWeather } = useWeather()
 }
 
 .weather-time--ambient .clock-number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.06em;
-  text-align: center;
+  /* 用 grid 把 ghost 和真值压在同一格，宽度取两者较大者，天然对齐 */
+  display: inline-grid;
+  place-items: center;
+}
+/* 未点亮的段位：整块 88 用极淡的描边托底 */
+.weather-time--ambient .clock-ghost {
+  grid-area: 1 / 1;
+  color: rgba(210, 235, 255, 0.10);
+  -webkit-text-stroke: 1px rgba(200, 230, 255, 0.20);
+  text-shadow: none;
+  user-select: none;
+}
+/* 点亮的数字：叠在同一格里居中 */
+.weather-time--ambient .clock-live {
+  grid-area: 1 / 1;
+  white-space: nowrap;
 }
 
 .weather-time--ambient .clock-separator {
@@ -366,7 +383,7 @@ const { weather, loading, error, weatherIconName, retryWeather } = useWeather()
 
 @media (max-width: 768px) {
   .weather-time--ambient .clock-line {
-    font-size: clamp(5rem, 20vw, 7rem);
+    font-size: clamp(3.4rem, 15vw, 5rem);
   }
   .weather-time--ambient .date-line,
   .weather-time--ambient .weather-main {
