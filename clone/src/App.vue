@@ -86,18 +86,22 @@ useSceneScroll(root, opening, content)
   min-height: 100dvh;
 }
 .credit {
+  /* 永久浮在最顶端的一条，不随页面滚动消失 */
   position: fixed;
   inset: 0 0 auto;
-  z-index: 30;
-  height: 30px;
+  z-index: 100;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 14px;
+  padding: 0 16px;
   font-size: 11.5px;
   letter-spacing: 0.04em;
   color: rgba(248, 253, 255, 0.92);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  background: rgba(7, 11, 20, 0.42);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -113,7 +117,7 @@ useSceneScroll(root, opening, content)
 
 .header {
   position: fixed;
-  inset: 30px 0 auto;
+  inset: 32px 0 auto;
   z-index: 20;
   min-height: 84px;
   /* 首屏对齐时钟左缘，滚入第二屏后平滑过渡到内容容器左缘 */
