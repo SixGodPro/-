@@ -76,7 +76,7 @@
     {
       "id": "articles",
       "badge": "Articles",
-      "title": "文章",
+      "title": "输入的文本",
       "links": [
         {
           "title": "写在最前面",
@@ -85,34 +85,7 @@
           "date": "2026-11-29",
           "category": "随笔",
           "icon": "thought",
-          "image": ""
-        },
-        {
-          "title": "做一个只给自己看的网站",
-          "description": "不追求流量、不做 SEO、不追更新的个人站点，反而更难写——因为没有任何外部理由推着你。",
-          "href": "/articles/a-site-for-myself/",
-          "date": "2026-10-30",
-          "category": "随笔",
-          "icon": "thought",
-          "image": ""
-        },
-        {
-          "title": "收藏这件事",
-          "description": "收藏是把\"经过\"变成\"留下\"的动作。但大部分收藏最后变成了再也不会打开的数字垃圾。",
-          "href": "/articles/about-collecting/",
-          "date": "2026-09-25",
-          "category": "随笔",
-          "icon": "thought",
-          "image": ""
-        },
-        {
-          "title": "每页只留一个记忆点",
-          "description": "做视觉的时候最容易犯的错，是把所有会的东西都放上去。结果是没有重点。",
-          "href": "/articles/one-memory-per-page/",
-          "date": "2026-08-14",
-          "category": "设计",
-          "icon": "thought",
-          "image": ""
+          "image": "img/articles/written-first.webp"
         }
       ]
     }
