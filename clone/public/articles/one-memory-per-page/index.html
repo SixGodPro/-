@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>每页只留一个记忆点 · 六神Pro</title><meta name="description" content="做视觉的时候最容易犯的错，是把所有会的东西都放上去。结果是没有重点。"><meta name="generator" content="Astro v7.4.7"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta property="og:title" content="每页只留一个记忆点 · 六神Pro"><meta property="og:description" content="做视觉的时候最容易犯的错，是把所有会的东西都放上去。结果是没有重点。"><meta property="og:type" content="website"><meta name="theme-color" content="#0c0c0e"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><noscript><style>
+        /* 没有 JS 时不能把内容藏起来 */
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style></noscript><script>
+      // 先定主题再渲染，避免白屏闪烁。默认暗色（这是站位设计的基调），
+      // 用户手动切过就记住他的选择。
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          document.documentElement.dataset.theme = saved || 'dark';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/Base.cn3EhXLQ.css"></head><body><div class="aurora" aria-hidden="true"></div><header class="site-header"><div class="wrap site-header__inner"><a class="brand" href="/"><span class="brand__glyph">✦</span><span>六神Pro</span></a><nav class="nav" aria-label="主导航"><a href="/music/">听的</a><a href="/gallery/">看的</a><a href="/articles/" aria-current="page">写的</a><a href="/movies/">看的片</a></nav><a class="icon-btn" href="/search/" aria-label="搜索"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4" stroke-linecap="round"></path></svg></a><a class="icon-btn" href="/about/" aria-label="关于"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.6v.6" stroke-linecap="round"></path></svg></a><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"></path></svg></button></div></header><script type="module">var e=document.getElementById(`theme-toggle`);e&&!e.__bound&&(e.__bound=!0,e.addEventListener(`click`,()=>{let e=document.documentElement,t=e.dataset.theme===`light`?`dark`:`light`;e.dataset.theme=t;try{localStorage.setItem(`theme`,t)}catch{}}));</script><main id="main"><article class="wrap"><header class="detail-head"><a class="detail-head__back" href="/articles/">← 返回列表</a><h1 class="detail-title">每页只留一个记忆点</h1><div class="detail-meta"><time datetime="2026-08-14T00:00:00.000Z">2026.08.14</time><span aria-hidden="true">·</span><span class="tags"><a class="tag tag--btn" href="/articles/?tag=%E8%AE%BE%E8%AE%A1">设计</a><a class="tag tag--btn" href="/articles/?tag=%E5%8A%A8%E6%95%88">动效</a></span></div></header><nav class="toc" aria-label="目录" data-toc><a href="#删到什么程度算够" data-toc-link="删到什么程度算够">删到什么程度算够</a><a href="#这一站的分配" data-toc-link="这一站的分配">这一站的分配</a><a href="#关于感觉很快" data-toc-link="关于感觉很快">关于“感觉很快”</a></nav><div class="prose"><p>一个页面能让人记住的东西，大概只有一个。</p>
+<p>不是“至少一个”，是<strong>最多一个</strong>。你以为观众会欣赏你做的三处视差、两处渐显和一处粒子背景，实际结果是他什么都没记住，只记得“这个网页有点卡”。</p>
+<h2 id="删到什么程度算够">删到什么程度算够</h2>
+<p>我的判断标准是：把动效全关掉，页面还能看吗？</p>
+<p>如果不能，说明结构本身有问题，动效在替设计背锅。如果能看，那再加上一节：</p>
+<ul>
+<li>关掉动效 → 能用吗？能。</li>
+<li>加一个最想加的 → 变好了吗？</li>
+<li>再加第二个 → 还记得第一个是什么吗？通常不记得了。</li>
+</ul>
+<p>到第二问回答不了的时候，就是删的时候。</p>
+<h2 id="这一站的分配">这一站的分配</h2>
+<p>三块内容，各留一个：</p>
+<table>
+<thead>
+<tr>
+<th>页面</th>
+<th>记忆点</th>
+<th>用什么做的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首页</td>
+<td>顶部缓慢漂移的光晕</td>
+<td>纯 CSS 渐变 + 位移关键帧</td>
+</tr>
+<tr>
+<td>图画</td>
+<td>悬停时图片缓慢放大、标题浮现</td>
+<td>CSS transform</td>
+</tr>
+<tr>
+<td>音乐</td>
+<td>底部播放器的实时频谱</td>
+<td>Web Audio API + canvas</td>
+</tr>
+<tr>
+<td>全局</td>
+<td>页面之间的淡入淡出</td>
+<td>View Transitions API</td>
+</tr>
+</tbody>
+</table>
+<p>加起来客户端 JavaScript 不到 20KB。频谱那个是唯一“有必要”用 canvas 的地方，因为它是真的在响应声音，不是装饰。</p>
+<h2 id="关于感觉很快">关于“感觉很快”</h2>
+<p>性能不是一项指标，是一种感受。感受来自稳定：<strong>没有突然跳出来的东西，没有滚动时抖动，没有点进去要等</strong>。</p>
+<p>所以比起“加动效”，我更愿意先做三件事：图片定死宽高比、字体不做异步加载、页面不闪白。这三件做完，页面看起来就已经很“贵”了——即使它只有一张渐变背景。</p>
+</div><nav class="pager" aria-label="上下篇"><span><a href="/articles/about-collecting/">← 收藏这件事</a></span><span></span></nav></article><script type="module">var e=()=>{let e=document.querySelector(`[data-toc]`);if(!e)return;let t=[...e.querySelectorAll(`[data-toc-link]`)],n=t.map(e=>document.getElementById(e.dataset.tocLink||``)).filter(e=>!!e);if(n.length===0)return;let r=-1,i=e=>{e!==r&&(r=e,t.forEach((t,n)=>t.classList.toggle(`is-active`,n===e)))},a=()=>{let e=window.innerHeight*.25,t=0;for(let r=0;r<n.length;r++)n[r].getBoundingClientRect().top<=e&&(t=r);i(t)};a(),window.addEventListener(`scroll`,a,{passive:!0})};document.addEventListener(`astro:page-load`,e),window.__tocBooted||(window.__tocBooted=!0,document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,e,{once:!0}):e());</script></main><footer class="site-footer"><div class="wrap site-footer__inner"><p>© 2026 六神Pro　·　旅行记忆</p><div class="site-footer__right"><p class="site-footer__beian"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鄂ICP备2026071254号-1</a></p><div class="socials"><a href="https://github.com/SixGodPro" rel="noopener">GitHub</a><a href="mailto:359196506@qq.com" rel="noopener">邮箱</a></div></div></div></footer><div data-astro-transition-persist="astro-urs5wucv-1" class="player" id="player" data-visible="false" data-playing="false"><img class="player__cover" data-el="cover" alt="" width="44" height="44"><div class="player__meta"><div class="player__title" data-el="title">未选择</div><div class="player__artist" data-el="artist">点一首听听</div></div><canvas class="player__viz" data-el="viz" width="192" height="56" aria-hidden="true"></canvas><button class="player__step" type="button" data-el="prev" aria-label="上一首"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 5v14l-9-7 9-7Z"></path><rect x="5" y="5" width="2" height="14" rx="1"></rect></svg></button><button class="player__toggle" type="button" data-el="toggle" aria-label="播放或暂停">▶</button><button class="player__step" type="button" data-el="next" aria-label="下一首"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5v14l9-7-9-7Z"></path><rect x="17" y="5" width="2" height="14" rx="1"></rect></svg></button><div class="player__progress"><i data-el="bar"></i></div><audio data-el="audio" preload="none"></audio></div><script type="module">var e=()=>{let e=document.getElementById(`player`);if(!e)return;let t=e.querySelector(`[data-el="audio"]`),n=e.querySelector(`[data-el="cover"]`),r=e.querySelector(`[data-el="title"]`),i=e.querySelector(`[data-el="artist"]`),a=e.querySelector(`[data-el="toggle"]`),o=e.querySelector(`[data-el="prev"]`),s=e.querySelector(`[data-el="next"]`),c=e.querySelector(`[data-el="bar"]`),l=e.querySelector(`[data-el="viz"]`),u=l.getContext(`2d`),d=null,f=[],p=-1,m=null,h=null,g=null,_=0,v=()=>{if(m)return;let e=window.AudioContext||window.webkitAudioContext;e&&(m=new e,h=m.createAnalyser(),h.fftSize=64,h.smoothingTimeConstant=.78,g=m.createMediaElementSource(t),g.connect(h),h.connect(m.destination))},y=()=>{if(!u||!h)return;let t=h.frequencyBinCount,n=new Uint8Array(t),r=l.width,i=l.height;u.clearRect(0,0,r,i);let a=getComputedStyle(e).getPropertyValue(`--accent`).trim()||`#e0a86a`;u.fillStyle=a;let o=()=>{h.getByteFrequencyData(n),u.clearRect(0,0,r,i);let e=Math.floor(t/22)||1,a=r/22;for(let t=0;t<22;t++){let r=n[t*e]/255,o=Math.max(2,r*i*.92);u.globalAlpha=.35+r*.65,u.fillRect(t*a+1,i-o,a-2,o)}_=requestAnimationFrame(o)};cancelAnimationFrame(_),o()},b=()=>{cancelAnimationFrame(_),_=0,u&&u.clearRect(0,0,l.width,l.height)},x=e=>{document.querySelectorAll(`[data-track-src]`).forEach(t=>{t.classList.toggle(`is-active`,!!e&&t.dataset.trackSrc===e);let n=t.closest(`.track`);n&&n.classList.toggle(`is-active`,!!e&&t.dataset.trackSrc===e)})},S=t=>{e.dataset.playing=String(t),a.textContent=t?`❚❚`:`▶`,a.setAttribute(`aria-label`,t?`暂停`:`播放`),t?y():b()},C=(a,o=!0)=>{d=a.src,t.src=a.src,r.textContent=a.title,i.textContent=a.artist,n.src=a.cover,n.alt=a.title,e.dataset.visible=`true`,e.dataset.single=String(f.length<=1),x(a.src),o&&(v(),m?.resume(),t.play().catch(()=>S(!1)))},w=(e,t)=>{let n=e.closest(`[data-track-list]`);if(!n)return[t];let r=[...n.querySelectorAll(`[data-track-src]`)].map(e=>({src:e.dataset.trackSrc||``,title:e.dataset.trackTitle||`未知曲目`,artist:e.dataset.trackArtist||``,cover:e.dataset.trackCover||``}));return r.length>0?r:[t]},T=e=>{f.length!==0&&(p=(p+e+f.length)%f.length,C(f[p]))},E=e=>{let n=e.target?.closest(`[data-track-src]`);if(!n||!n.dataset.trackSrc)return;e.preventDefault();let r={src:n.dataset.trackSrc,title:n.dataset.trackTitle||`未知曲目`,artist:n.dataset.trackArtist||``,cover:n.dataset.trackCover||``};d===r.src?t.paused?(v(),m?.resume(),t.play()):t.pause():(f=w(n,r),p=f.findIndex(e=>e.src===r.src),p<0&&(p=0),C(r))};o.addEventListener(`click`,()=>T(-1)),s.addEventListener(`click`,()=>T(1)),a.addEventListener(`click`,()=>{d&&(t.paused?(v(),m?.resume(),t.play()):t.pause())}),t.addEventListener(`play`,()=>S(!0)),t.addEventListener(`pause`,()=>S(!1)),t.addEventListener(`ended`,()=>{f.length>1?T(1):S(!1)}),t.addEventListener(`timeupdate`,()=>{let e=t.duration?t.currentTime/t.duration*100:0;c.style.width=`${e}%`});let D=e.querySelector(`.player__progress`);D?.addEventListener(`click`,e=>{if(!t.duration)return;let n=D.getBoundingClientRect(),r=(e.clientX-n.left)/n.width;t.currentTime=Math.max(0,Math.min(1,r))*t.duration}),document.addEventListener(`click`,E),document.addEventListener(`astro:after-swap`,()=>{d&&x(d),S(!t.paused)})};window.__playerBooted||(window.__playerBooted=!0,document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,e,{once:!0}):e());</script><script type="module">var e=()=>{let e=document.querySelector(`.site-header`);if(e){let t=()=>{e.setAttribute(`data-scrolled`,String(window.scrollY>8))};t(),window.addEventListener(`scroll`,t,{passive:!0})}let t=document.querySelectorAll(`.reveal:not(.is-in)`);if(!(`IntersectionObserver`in window)||t.length===0){t.forEach(e=>e.classList.add(`is-in`));return}let n=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&(e.target.classList.add(`is-in`),n.unobserve(e.target))})},{rootMargin:`0px 0px -8% 0px`,threshold:.06});t.forEach((e,t)=>{e.style.setProperty(`--reveal-delay`,`${Math.min(t,6)*60}ms`),n.observe(e)})};document.addEventListener(`astro:page-load`,e),window.__uiBooted||(window.__uiBooted=!0,document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,e):e());</script></body></html>

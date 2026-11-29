@@ -1,0 +1,63 @@
+{
+  "sections": [
+    {
+      "id": "site",
+      "badge": "Site",
+      "title": "站点入口",
+      "links": [
+        { "label": "个人主页", "href": "/", "description": "Home", "image": "img/icons/home.png" },
+        { "label": "Bilibili", "href": "https://space.bilibili.com/263149999", "description": "Video", "image": "img/icons/bilibili.png" },
+        { "label": "知乎", "href": "https://www.zhihu.com/people/liu-shen-pro", "description": "Zhihu", "image": "img/icons/zhihu.png" },
+        { "label": "网易云", "href": "https://music.163.com/#/user/home?id=577573115", "description": "Music", "image": "img/icons/netease.png" },
+        { "label": "酷安", "href": "https://www.coolapk.com/u/1847168", "description": "Coolapk", "image": "img/icons/coolapk.png" },
+        { "label": "osu!", "href": "https://osu.ppy.sh/users/14731922", "description": "Rhythm", "image": "img/icons/osu.png" },
+        { "label": "Malody", "href": "https://m.mugzone.net/accounts/user/536471", "description": "Rhythm", "image": "img/icons/malody.png" },
+        { "label": "百度贴吧", "href": "https://tieba.baidu.com/home/main?id=tb.1.845ea33a.PWF5kHW7KDVbJscsuRSoWw&fr=personpage", "description": "Tieba", "image": "img/icons/tieba.png" },
+        { "label": "Steam", "href": "https://steamcommunity.com/profiles/76561198907999582/", "description": "Games", "image": "img/icons/steam.png" },
+        { "label": "GitHub", "href": "https://github.com/SixGodPro", "description": "Code", "image": "img/icons/github.png" }
+      ]
+    },
+    {
+      "id": "friends",
+      "badge": "Friends",
+      "title": "我的朋友们",
+      "links": [
+        { "label": "Severj", "href": "https://severj.top/", "description": "我挚爱的时光" }
+      ]
+    },
+    {
+      "id": "articles",
+      "badge": "Articles",
+      "title": "精选文章",
+      "links": [
+        {
+          "title": "做一个只给自己看的网站",
+          "description": "不追求流量、不做 SEO、不追更新的个人站点，反而更难写——因为没有任何外部理由推着你。",
+          "href": "/articles/a-site-for-myself/",
+          "date": "2026-10-30",
+          "category": "随笔",
+          "icon": "thought",
+          "image": ""
+        },
+        {
+          "title": "收藏这件事",
+          "description": "收藏是把\"经过\"变成\"留下\"的动作。但大部分收藏最后变成了再也不会打开的数字垃圾。",
+          "href": "/articles/about-collecting/",
+          "date": "2026-09-25",
+          "category": "随笔",
+          "icon": "thought",
+          "image": ""
+        },
+        {
+          "title": "每页只留一个记忆点",
+          "description": "做视觉的时候最容易犯的错，是把所有会的东西都放上去。结果是没有重点。",
+          "href": "/articles/one-memory-per-page/",
+          "date": "2026-08-14",
+          "category": "设计",
+          "icon": "thought",
+          "image": ""
+        }
+      ]
+    }
+  ]
+}
