@@ -94,13 +94,13 @@ function onLinkClick(link) {
 
 /* 眉标：无边框衬线斜体，呼应首屏的 A Place No One Has Found */
 .link-section__badge {
-  font-family: 'PixelFont', monospace;
+  font-family: 'MinecraftPixel', monospace;
   letter-spacing: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   color: var(--fg-muted);
-  font-family: 'PixelFont', monospace;
+  font-family: 'MinecraftPixel', monospace;
   font-size: 0.72rem;
   font-style: italic;
   font-weight: 400;

@@ -5,6 +5,11 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'MinecraftPixel';
+  src: url('/fonts/minecraft-pixel.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
   font-family: 'PixelFont';
   src: url('/fonts/press-start-2p.woff2') format('woff2');
   font-display: swap;
