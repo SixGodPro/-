@@ -1,5 +1,15 @@
 [
   {
+    "id": "Trifect; Slyleaf - Daydream ft. Slyleaf",
+    "title": "Daydream ft. Slyleaf",
+    "artist": "Trifect/Slyleaf",
+    "album": "Daydream",
+    "duration": 0,
+    "src": "/music/01-Trifect;%20Slyleaf%20-%20Daydream%20ft.%20Slyleaf.mp3",
+    "cover": "/music/covers/Trifect;%20Slyleaf%20-%20Daydream%20ft.%20Slyleaf.png",
+    "lrc": ""
+  },
+  {
     "id": "Au5 - Answers (Extended Mix)",
     "title": "Answers (Extended Mix)",
     "artist": "Au5",
@@ -107,16 +117,6 @@
     "duration": 0,
     "src": "/music/Skybreak;%20aethoro;%20Mizu%20-%20Journey's%20End.mp3",
     "cover": "/music/covers/Skybreak;%20aethoro;%20Mizu%20-%20Journey's%20End.png",
-    "lrc": ""
-  },
-  {
-    "id": "Trifect; Slyleaf - Daydream ft. Slyleaf",
-    "title": "Daydream ft. Slyleaf",
-    "artist": "Trifect/Slyleaf",
-    "album": "Daydream",
-    "duration": 0,
-    "src": "/music/Trifect;%20Slyleaf%20-%20Daydream%20ft.%20Slyleaf.mp3",
-    "cover": "/music/covers/Trifect;%20Slyleaf%20-%20Daydream%20ft.%20Slyleaf.png",
     "lrc": ""
   },
   {

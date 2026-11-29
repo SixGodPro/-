@@ -29,7 +29,10 @@ export async function buildPlaylist(musicDir) {
 
   for (const fileName of audioFiles) {
     const filePath = path.join(musicDir, fileName)
-    const baseName = fileName.replace(/\.(mp3|flac|wav|ogg)$/i, '')
+    const baseName = fileName
+      .replace(/\.(mp3|flac|wav|ogg)$/i, '')
+      // 允许用 "01-" 这类前缀控制播放顺序，解析元数据时剥离
+      .replace(/^\d+\s*[-.]\s*/, '')
 
     let title = baseName
     let artist = '未知艺术家'
