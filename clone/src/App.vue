@@ -224,8 +224,8 @@ useSceneScroll(root, opening, content)
 }
 .opening__tagline {
   margin: 26px 0 0;
-  font-family: 'PixelFont', monospace;
-  font-size: 1rem;
+  font-family: 'MinecraftPixel', monospace;
+  font-size: 1.15rem;
   font-style: normal;
   font-weight: 400;
   line-height: 1.8;

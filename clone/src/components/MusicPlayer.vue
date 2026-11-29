@@ -282,12 +282,12 @@ onUnmounted(() => {
   align-items: center;
   gap: 0.6rem;
   color: var(--fg-muted);
-  font-family: var(--font-serif);
-  font-size: 0.98rem;
-  font-style: italic;
+  font-family: 'MinecraftPixel', monospace;
+  font-size: 1rem;
+  font-style: normal;
   font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
 }
 
 .music-section__badge::before {

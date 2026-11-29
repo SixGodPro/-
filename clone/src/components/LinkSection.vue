@@ -101,7 +101,7 @@ function onLinkClick(link) {
   gap: 0.6rem;
   color: var(--fg-muted);
   font-family: 'MinecraftPixel', monospace;
-  font-size: 0.72rem;
+  font-size: 1rem;
   font-style: italic;
   font-weight: 400;
   line-height: 1;
