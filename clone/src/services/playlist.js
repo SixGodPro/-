@@ -3,7 +3,9 @@ export async function fetchPlaylist() {
   const paths = ['/music/playlist.json', 'music/playlist.json', './music/playlist.json']
   for (const path of paths) {
     try {
-      const response = await fetch(path)
+      // 带上时间戳并禁用缓存：静态托管会给 json 打一年缓存，
+      // 不加这一步换歌后访客会一直看到旧清单。
+      const response = await fetch(`${path}?v=${Date.now()}`, { cache: 'no-cache' })
       if (response.ok) {
         const contentType = response.headers.get('content-type') || ''
         if (contentType.includes('html')) continue
