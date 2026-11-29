@@ -1793,3 +1793,35 @@ main > *:not(.page-bg):not(.page-veil) {
     0 2px 8px rgba(0, 0, 0, 0.85),
     0 4px 26px rgba(0, 0, 0, 0.7);
 }
+
+/* ==========================================================================
+   Bento：站点入口（左，宽）+ 音乐盒（右，窄）
+   ========================================================================== */
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: start;
+  padding-block: var(--s-7);
+}
+.bento .section {
+  padding-block: 0;
+}
+/* 左栏较窄，站点入口从 5 列收成 3 列 */
+.bento__site .link-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 960px) {
+  .bento {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+  .bento__site .link-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .bento__site .link-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -39,49 +39,53 @@ const MusicList = ListComponent('music');
     </div>
   </section>
 
-  <!-- 站点入口 -->
-  <section class="wrap section">
-    <header class="block-head">
-      <p class="block-head__en">Site</p>
-      <h2 class="block-head__title">站点入口</h2>
-    </header>
-    <div class="link-grid">
-      {
-        siteLinks.map((l) => (
-          <a
-            class="link-card"
-            href={l.href}
-            target={l.external ? '_blank' : undefined}
-            rel={l.external ? 'noopener noreferrer' : undefined}
-          >
-            {l.icon ? (
-              <span
-                class="link-card__icon"
-                style={`--icon: url('/icons/${l.icon}.svg')`}
-                aria-hidden="true"
-              />
-            ) : (
-              <span class="link-card__glyph" aria-hidden="true">{l.glyph}</span>
-            )}
-            <span class="link-card__body">
-              <span class="link-card__title">{l.title}</span>
-              <span class="link-card__en">{l.en}</span>
-            </span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
+  <!-- 内容区起点：滚动会一步滑到这里 -->
+  <div data-discover></div>
 
-  <!-- 音乐盒 -->
-  <section class="wrap section">
-    <header class="block-head">
-      <p class="block-head__en">Music</p>
-      <h2 class="block-head__title">音乐盒</h2>
-      <a class="block-head__more" href="/music/">全部 →</a>
-    </header>
-    <MusicList items={music} limit={8} />
-  </section>
+  <!-- 站点入口 + 音乐盒：bento 两栏 -->
+  <div class="wrap bento">
+    <section class="bento__site">
+      <header class="block-head">
+        <p class="block-head__en">Site</p>
+        <h2 class="block-head__title">站点入口</h2>
+      </header>
+      <div class="link-grid">
+        {
+          siteLinks.map((l) => (
+            <a
+              class="link-card"
+              href={l.href}
+              target={l.external ? '_blank' : undefined}
+              rel={l.external ? 'noopener noreferrer' : undefined}
+            >
+              {l.icon ? (
+                <span
+                  class="link-card__icon"
+                  style={`--icon: url('/icons/${l.icon}.svg')`}
+                  aria-hidden="true"
+                />
+              ) : (
+                <span class="link-card__glyph" aria-hidden="true">{l.glyph}</span>
+              )}
+              <span class="link-card__body">
+                <span class="link-card__title">{l.title}</span>
+                <span class="link-card__en">{l.en}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <aside class="bento__music">
+      <header class="block-head">
+        <p class="block-head__en">Music</p>
+        <h2 class="block-head__title">音乐盒</h2>
+        <a class="block-head__more" href="/music/">全部 →</a>
+      </header>
+      <MusicList items={music} limit={8} />
+    </aside>
+  </div>
 
   <!-- 朋友们 -->
   {
@@ -148,6 +152,80 @@ const MusicList = ListComponent('music');
 </Base>
 
 <script>
+  /**
+   * 首屏与内容区之间的一步式切换（仿 severj）：
+   * 在首屏向下滚 -> 平滑滑到内容区顶部；在内容区顶部向上滚 -> 滑回顶部。
+   * 内容区内部保持原生滚动，不拦截。
+   */
+  const initGlide = () => {
+    const discover = document.querySelector<HTMLElement>('[data-discover]');
+    if (!discover) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let landing = 0;
+    let gliding = false;
+    let timer = 0;
+
+    const measure = () => {
+      landing = Math.max(0, discover.offsetTop - 20);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+
+    const glideTo = (target: number, duration = 480) => {
+      const startY = window.scrollY;
+      const dist = target - startY;
+      if (Math.abs(dist) < 2) return;
+      if (reduce.matches) {
+        window.scrollTo(0, target);
+        return;
+      }
+      gliding = true;
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        window.scrollTo(0, startY + dist * eased);
+        if (t < 1) requestAnimationFrame(step);
+        else gliding = false;
+      };
+      requestAnimationFrame(step);
+    };
+
+    window.addEventListener(
+      'wheel',
+      (event) => {
+        if (event.ctrlKey || gliding) return;
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+        const y = window.scrollY;
+        if (event.deltaY > 4 && y < landing - 4) {
+          event.preventDefault();
+          glideTo(landing);
+        } else if (event.deltaY < -4 && y > 0 && y <= landing + 4) {
+          event.preventDefault();
+          glideTo(0);
+        }
+      },
+      { passive: false }
+    );
+
+    // 触屏：滑动结束后若停在半路，补齐到最近的一端
+    window.addEventListener(
+      'touchend',
+      () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          const y = window.scrollY;
+          if (y <= 1 || y >= landing - 1) return;
+          glideTo(y < landing / 2 ? 0 : landing);
+        }, 90);
+      },
+      { passive: true }
+    );
+  };
+
+  document.addEventListener('astro:page-load', initGlide);
+
   const pad = (n: number) => String(n).padStart(2, '0');
   const weekday = ['日', '一', '二', '三', '四', '五', '六'];
 
