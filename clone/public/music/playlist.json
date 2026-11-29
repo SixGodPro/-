@@ -1,32 +1,132 @@
 [
   {
-    "id": "深夜合成器 - 夜行",
-    "title": "夜行",
-    "artist": "深夜合成器",
-    "album": "",
+    "id": "Au5 - Answers (Extended Mix)",
+    "title": "Answers (Extended Mix)",
+    "artist": "Au5",
+    "album": "Answers",
     "duration": 0,
-    "src": "/music/%E6%B7%B1%E5%A4%9C%E5%90%88%E6%88%90%E5%99%A8%20-%20%E5%A4%9C%E8%A1%8C.wav",
-    "cover": "",
-    "lrc": "/music/%E6%B7%B1%E5%A4%9C%E5%90%88%E6%88%90%E5%99%A8%20-%20%E5%A4%9C%E8%A1%8C.lrc"
+    "src": "/music/Au5%20-%20Answers%20(Extended%20Mix).mp3",
+    "cover": "/music/covers/Au5%20-%20Answers%20(Extended%20Mix).png",
+    "lrc": ""
   },
   {
-    "id": "深夜合成器 - 雨停之后",
-    "title": "雨停之后",
-    "artist": "深夜合成器",
-    "album": "",
+    "id": "Couple N; Miraie - Endear",
+    "title": "Endear",
+    "artist": "Couple N/Miraie",
+    "album": "Endear",
     "duration": 0,
-    "src": "/music/%E6%B7%B1%E5%A4%9C%E5%90%88%E6%88%90%E5%99%A8%20-%20%E9%9B%A8%E5%81%9C%E4%B9%8B%E5%90%8E.wav",
-    "cover": "",
-    "lrc": "/music/%E6%B7%B1%E5%A4%9C%E5%90%88%E6%88%90%E5%99%A8%20-%20%E9%9B%A8%E5%81%9C%E4%B9%8B%E5%90%8E.lrc"
+    "src": "/music/Couple%20N;%20Miraie%20-%20Endear.mp3",
+    "cover": "/music/covers/Couple%20N;%20Miraie%20-%20Endear.png",
+    "lrc": ""
   },
   {
-    "id": "深夜合成器 - 纸灯笼",
-    "title": "纸灯笼",
-    "artist": "深夜合成器",
+    "id": "Dabin; Outwild; Nevve - Another Day",
+    "title": "Another Day",
+    "artist": "Dabin; Outwild; Nevve",
     "album": "",
     "duration": 0,
-    "src": "/music/%E6%B7%B1%E5%A4%9C%E5%90%88%E6%88%90%E5%99%A8%20-%20%E7%BA%B8%E7%81%AF%E7%AC%BC.wav",
+    "src": "/music/Dabin;%20Outwild;%20Nevve%20-%20Another%20Day.mp3",
     "cover": "",
-    "lrc": "/music/%E6%B7%B1%E5%A4%9C%E5%90%88%E6%88%90%E5%99%A8%20-%20%E7%BA%B8%E7%81%AF%E7%AC%BC.lrc"
+    "lrc": ""
+  },
+  {
+    "id": "Dabin; RUNN - Alive",
+    "title": "Alive",
+    "artist": "Dabin; RUNN",
+    "album": "",
+    "duration": 0,
+    "src": "/music/Dabin;%20RUNN%20-%20Alive.mp3",
+    "cover": "",
+    "lrc": ""
+  },
+  {
+    "id": "Kankitsu - Stellaria",
+    "title": "Stellaria",
+    "artist": "Kankitsu",
+    "album": "Groundbreaking -BOFXVI Compilation Album-",
+    "duration": 0,
+    "src": "/music/Kankitsu%20-%20Stellaria.mp3",
+    "cover": "/music/covers/Kankitsu%20-%20Stellaria.png",
+    "lrc": ""
+  },
+  {
+    "id": "Madeon - Beings",
+    "title": "Beings",
+    "artist": "Madeon",
+    "album": "Adventure (Deluxe)",
+    "duration": 0,
+    "src": "/music/Madeon%20-%20Beings.mp3",
+    "cover": "/music/covers/Madeon%20-%20Beings.png",
+    "lrc": ""
+  },
+  {
+    "id": "MitiS; Adara - Moments",
+    "title": "Moments",
+    "artist": "MitiS/Adara",
+    "album": "'Til the End",
+    "duration": 0,
+    "src": "/music/MitiS;%20Adara%20-%20Moments.mp3",
+    "cover": "/music/covers/MitiS;%20Adara%20-%20Moments.png",
+    "lrc": ""
+  },
+  {
+    "id": "Porter Robinson - Goodbye To A World",
+    "title": "Goodbye To A World",
+    "artist": "Porter Robinson",
+    "album": "Worlds",
+    "duration": 0,
+    "src": "/music/Porter%20Robinson%20-%20Goodbye%20To%20A%20World.mp3",
+    "cover": "/music/covers/Porter%20Robinson%20-%20Goodbye%20To%20A%20World.png",
+    "lrc": ""
+  },
+  {
+    "id": "Porter Robinson - Look at the Sky",
+    "title": "Look at the Sky",
+    "artist": "Porter Robinson",
+    "album": "",
+    "duration": 0,
+    "src": "/music/Porter%20Robinson%20-%20Look%20at%20the%20Sky.mp3",
+    "cover": "",
+    "lrc": ""
+  },
+  {
+    "id": "PRXZM - Through The Night",
+    "title": "Through The Night",
+    "artist": "PRXZM",
+    "album": "Come Alive",
+    "duration": 0,
+    "src": "/music/PRXZM%20-%20Through%20The%20Night.mp3",
+    "cover": "/music/covers/PRXZM%20-%20Through%20The%20Night.png",
+    "lrc": ""
+  },
+  {
+    "id": "Skybreak; aethoro; Mizu - Journey's End",
+    "title": "Journey's End",
+    "artist": "Skybreak/aethoro/Mizu",
+    "album": "Moonglow EP",
+    "duration": 0,
+    "src": "/music/Skybreak;%20aethoro;%20Mizu%20-%20Journey's%20End.mp3",
+    "cover": "/music/covers/Skybreak;%20aethoro;%20Mizu%20-%20Journey's%20End.png",
+    "lrc": ""
+  },
+  {
+    "id": "Trifect; Slyleaf - Daydream ft. Slyleaf",
+    "title": "Daydream ft. Slyleaf",
+    "artist": "Trifect/Slyleaf",
+    "album": "Daydream",
+    "duration": 0,
+    "src": "/music/Trifect;%20Slyleaf%20-%20Daydream%20ft.%20Slyleaf.mp3",
+    "cover": "/music/covers/Trifect;%20Slyleaf%20-%20Daydream%20ft.%20Slyleaf.png",
+    "lrc": ""
+  },
+  {
+    "id": "Trivecta; AMIDY; RØRY - Riptide",
+    "title": "Riptide",
+    "artist": "Trivecta/AMIDY/RØRY",
+    "album": "Riptide",
+    "duration": 0,
+    "src": "/music/Trivecta;%20AMIDY;%20R%C3%98RY%20-%20Riptide.mp3",
+    "cover": "/music/covers/Trivecta;%20AMIDY;%20R%C3%98RY%20-%20Riptide.png",
+    "lrc": ""
   }
 ]
