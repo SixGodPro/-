@@ -98,7 +98,6 @@ useSceneScroll(root, opening, content)
   letter-spacing: 0.04em;
   color: rgba(248, 253, 255, 0.92);
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
-  background: linear-gradient(to bottom, rgba(4, 8, 16, 0.5), rgba(4, 8, 16, 0.08));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -224,12 +223,12 @@ useSceneScroll(root, opening, content)
 }
 .opening__tagline {
   margin: 26px 0 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.16rem;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: 0.06em;
+  font-family: 'PixelFont', monospace;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0;
   color: rgba(246, 252, 255, 0.92);
   text-shadow:
     0 1px 6px rgba(16, 48, 64, 0.38),

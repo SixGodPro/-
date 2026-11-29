@@ -6,33 +6,6 @@
         <span class="weekday">{{ weekdayText }}</span>
       </div>
 
-      <div
-        v-if="weather"
-        class="weather-display"
-        :title="`${weather.city} · ${weather.winddirection}风 ${weather.windpower}级 · 湿度 ${weather.humidity}%`"
-      >
-        <div class="weather-main">
-          <WeatherIcon :name="weatherIconName" class="weather-icon" />
-          <span class="weather-text">{{ weather.weather }}</span>
-          <span class="temperature">{{ weather.temperature }}°C</span>
-        </div>
-        <div class="weather-details" v-if="showDetails">
-          <span class="location" v-if="weather.city">{{ weather.city }}</span>
-          <span class="wind" v-if="weather.winddirection">{{ weather.winddirection }}风 {{ weather.windpower }}级</span>
-          <span class="humidity" v-if="weather.humidity !== undefined && weather.humidity !== null">湿度 {{ weather.humidity }}%</span>
-        </div>
-      </div>
-
-      <div v-else-if="loading" class="weather-loading">
-        <span class="loader-dot"></span>
-        <span>加载天气中...</span>
-      </div>
-
-      <button v-else-if="error" type="button" class="weather-error" @click="retryWeather">
-        <WeatherIcon name="alert" class="weather-icon weather-icon--alert" />
-        <span>{{ error }}</span>
-        <span class="retry-hint">(点击重试)</span>
-      </button>
     </div>
 
     <div class="clock-line" role="timer" aria-live="off" :aria-label="timeText">
@@ -343,7 +316,8 @@ const { weather, loading, error, weatherIconName, retryWeather } = useWeather()
 .weather-time--ambient .clock-line {
   display: inline-flex;
   align-items: center;
-  font-family: 'Bodoni MT', Didot, Georgia, 'Times New Roman', serif;
+  font-family: 'DSEG7', monospace;
+  letter-spacing: 0.02em;
   font-size: clamp(6.5rem, 10.5vw, 11rem);
   font-weight: 300;
   font-variant-numeric: lining-nums tabular-nums;

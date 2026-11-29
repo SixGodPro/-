@@ -6,7 +6,7 @@
 export default {
   // 壁纸配置：固定使用单张图片，可填相对路径或完整 URL。
   wallpaper: {
-    image: '/img/background.webp',
+    image: '/img/background-v2.webp',
     // 当前视觉以原图呈现，不做模糊和额外蒙层；
     // 需要柔化时把 blur 调到 2~8、overlay 改成带透明度的颜色即可。
     blur: 0,

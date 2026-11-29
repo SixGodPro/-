@@ -156,6 +156,8 @@ function onClick(e) {
 }
 
 .link-card__desc {
+  font-family: 'PixelFont', monospace;
+  letter-spacing: 0;
   margin-top: 3px;
   font-size: 0.84rem;
   color: var(--fg-muted);
