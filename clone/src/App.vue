@@ -26,6 +26,10 @@ useSceneScroll(root, opening, content)
     <CustomCursor />
     <a class="skip-link" href="#discover">跳到主页内容</a>
 
+    <p class="credit" role="note">
+      特别特别感谢 SeverJ，本站为其开源项目的使用，感谢大佬提供的技术支持。
+    </p>
+
     <header class="header">
       <a class="brand" href="#opening" aria-label="六神Pro，返回主页">六神<span>Pro</span></a>
       <nav class="header__nav" aria-label="主导航">
@@ -81,9 +85,36 @@ useSceneScroll(root, opening, content)
   min-height: 100vh;
   min-height: 100dvh;
 }
-.header {
+.credit {
   position: fixed;
   inset: 0 0 auto;
+  z-index: 30;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: rgba(248, 253, 255, 0.92);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(to bottom, rgba(4, 8, 16, 0.5), rgba(4, 8, 16, 0.08));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .credit {
+    font-size: 10px;
+    height: 26px;
+    letter-spacing: 0;
+  }
+}
+
+.header {
+  position: fixed;
+  inset: 30px 0 auto;
   z-index: 20;
   min-height: 84px;
   /* 首屏对齐时钟左缘，滚入第二屏后平滑过渡到内容容器左缘 */

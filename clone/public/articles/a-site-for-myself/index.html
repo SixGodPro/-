@@ -1,85 +1,239 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>做一个只给自己看的网站 · 六神Pro</title><meta name="description" content="不追求流量、不做 SEO、不追更新的个人站点，反而更难写——因为没有任何外部理由推着你。"><meta name="generator" content="Astro v7.4.7"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta property="og:title" content="做一个只给自己看的网站 · 六神Pro"><meta property="og:description" content="不追求流量、不做 SEO、不追更新的个人站点，反而更难写——因为没有任何外部理由推着你。"><meta property="og:type" content="website"><meta name="theme-color" content="#0c0c0e"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><noscript><style>
-        /* 没有 JS 时不能把内容藏起来 */
-        .reveal {
-          opacity: 1 !important;
-          transform: none !important;
-        }
-      </style></noscript><script>
-      // 先定主题再渲染，避免白屏闪烁。默认暗色（这是站位设计的基调），
-      // 用户手动切过就记住他的选择。
-      (function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          document.documentElement.dataset.theme = saved || 'dark';
-        } catch (e) {
-          document.documentElement.dataset.theme = 'dark';
-        }
-      })();
-    </script><link rel="stylesheet" href="/_astro/Base.cn3EhXLQ.css"></head><body><div class="aurora" aria-hidden="true"></div><header class="site-header"><div class="wrap site-header__inner"><a class="brand" href="/"><span class="brand__glyph">✦</span><span>六神Pro</span></a><nav class="nav" aria-label="主导航"><a href="/music/">听的</a><a href="/gallery/">看的</a><a href="/articles/" aria-current="page">写的</a><a href="/movies/">看的片</a></nav><a class="icon-btn" href="/search/" aria-label="搜索"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4" stroke-linecap="round"></path></svg></a><a class="icon-btn" href="/about/" aria-label="关于"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.6v.6" stroke-linecap="round"></path></svg></a><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round"></path></svg></button></div></header><script type="module">var e=document.getElementById(`theme-toggle`);e&&!e.__bound&&(e.__bound=!0,e.addEventListener(`click`,()=>{let e=document.documentElement,t=e.dataset.theme===`light`?`dark`:`light`;e.dataset.theme=t;try{localStorage.setItem(`theme`,t)}catch{}}));</script><main id="main"><article class="wrap"><header class="detail-head"><a class="detail-head__back" href="/articles/">← 返回列表</a><h1 class="detail-title">做一个只给自己看的网站</h1><div class="detail-meta"><time datetime="2026-10-30T00:00:00.000Z">2026.10.30</time><span aria-hidden="true">·</span><span class="tags"><a class="tag tag--btn" href="/articles/?tag=%E9%9A%8F%E7%AC%94">随笔</a><a class="tag tag--btn" href="/articles/?tag=%E5%BB%BA%E7%AB%99">建站</a></span></div></header><div class="detail-cover"><img src="/_astro/cover-night.DlPyoaPK_cSGJE.webp" srcset="/_astro/cover-night.DlPyoaPK_Z2oabnD.webp 600w, /_astro/cover-night.DlPyoaPK_cSGJE.webp 1000w" alt sizes="(max-width: 900px) 100vw, 760px" loading="lazy" decoding="async" width="1000" height="1000"></div><nav class="toc" aria-label="目录" data-toc><a href="#换个前提" data-toc-link="换个前提">换个前提</a><a href="#关于技术选择" data-toc-link="关于技术选择">关于技术选择</a><a href="#一些具体的取舍" data-toc-link="一些具体的取舍">一些具体的取舍</a><a href="#什么时候算做完" data-toc-link="什么时候算做完">什么时候算做完</a></nav><div class="prose"><p>大部分个人网站的死亡方式是这样的：花两周选主题、配插件、调字体，然后写了两篇文章，第三篇开头存了草稿，之后就再也没打开过。</p>
-<p>原因不太是“没时间”。是<strong>没有读者</strong>。写博客这件事本身需要一个想象中的观众，一旦观众缺席，写作就变成了自说自话，很快就没劲了。</p>
-<h2 id="换个前提">换个前提</h2>
-<p>我这次换了个假设：<strong>这个网站没有读者，包括未来的我自己。</strong></p>
-<p>它不承担任何功能——不是简历，不是作品集，不指望带来工作机会或关注度。它只是一个柜子，我往里放东西。</p>
-<p>这个前提一换，很多决定就变简单了：</p>
-<ul>
-<li>不用写“对别人有用”的东西，写自己喜欢的就行</li>
-<li>不用管更新频率，空着也是空着</li>
-<li>不用迁就搜索引擎，标题可以起得很随意</li>
-<li>不用装评论、统计、订阅按钮</li>
-</ul>
-<p>反过来，审美上的要求反而变高了：因为唯一的使用者是我，所以<strong>每一处细节都得我自己看着舒服</strong>。</p>
-<h2 id="关于技术选择">关于技术选择</h2>
-<p>我用 Astro 来做，理由很朴素：</p>
-<ol>
-<li>它默认输出静态 HTML，客户端 JavaScript 接近于零。打开快，这是基本礼貌，哪怕对方只有我。</li>
-<li>它支持“内容集合”——每一类内容（歌、画、文章）有自己的字段规则，字段写错直接构建失败。这比 CMS 后台可靠。</li>
-<li>它的页面路由是基于文件系统的，加一个新栏目就是加一个目录。</li>
-</ol>
-<p>第三点是我最看重的。下面这段是加一个新模块时的目录形状：</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>src/modules/movies/</span></span>
-<span class="line"><span>  index.ts      # 元数据：标题、图标、排序</span></span>
-<span class="line"><span>  List.astro    # 列表怎么显示</span></span>
-<span class="line"><span>  Detail.astro  # 详情怎么显示</span></span></code></pre>
-<p>导航、首页区块、路由、RSS 会自动出现。<strong>不需要改任何已有文件。</strong></p>
-<h2 id="一些具体的取舍">一些具体的取舍</h2>
-<table>
-<thead>
-<tr>
-<th>决定</th>
-<th>选了</th>
-<th>没选</th>
-<th>原因</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>渲染方式</td>
-<td>静态生成</td>
-<td>服务端渲染</td>
-<td>没有动态数据，不需要</td>
-</tr>
-<tr>
-<td>内容存储</td>
-<td>Markdown + Git</td>
-<td>数据库 / CMS</td>
-<td>能 diff，能回滚，不依赖服务</td>
-</tr>
-<tr>
-<td>样式</td>
-<td>原生 CSS 变量</td>
-<td>组件库</td>
-<td>页面少，不想多一层抽象</td>
-</tr>
-<tr>
-<td>动效</td>
-<td>CSS + 少量 JS</td>
-<td>动效框架</td>
-<td>每页只留一个“记忆点”</td>
-</tr>
-</tbody>
-</table>
-<p>最后一条是我这次特意给自己立的规矩：<strong>每页只许有一个显眼的动效</strong>。之前做东西总想把所有技术都塞进去，结果页面又卡又吵，反而没了重点。</p>
-<h2 id="什么时候算做完">什么时候算做完</h2>
-<p>没有“做完”这回事。但有一个最低标准：<strong>自己愿意点开它</strong>。</p>
-<p>如果三个月后我自己都不打开它，那说明这个柜子做得不好——不是内容不够多，是打开它的动作不够舒服。</p>
-</div><nav class="pager" aria-label="上下篇"><span></span><span><a href="/articles/about-collecting/">收藏这件事 →</a></span></nav></article><script type="module">var e=()=>{let e=document.querySelector(`[data-toc]`);if(!e)return;let t=[...e.querySelectorAll(`[data-toc-link]`)],n=t.map(e=>document.getElementById(e.dataset.tocLink||``)).filter(e=>!!e);if(n.length===0)return;let r=-1,i=e=>{e!==r&&(r=e,t.forEach((t,n)=>t.classList.toggle(`is-active`,n===e)))},a=()=>{let e=window.innerHeight*.25,t=0;for(let r=0;r<n.length;r++)n[r].getBoundingClientRect().top<=e&&(t=r);i(t)};a(),window.addEventListener(`scroll`,a,{passive:!0})};document.addEventListener(`astro:page-load`,e),window.__tocBooted||(window.__tocBooted=!0,document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,e,{once:!0}):e());</script></main><footer class="site-footer"><div class="wrap site-footer__inner"><p>© 2026 六神Pro　·　旅行记忆</p><div class="site-footer__right"><p class="site-footer__beian"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鄂ICP备2026071254号-1</a></p><div class="socials"><a href="https://github.com/SixGodPro" rel="noopener">GitHub</a><a href="mailto:359196506@qq.com" rel="noopener">邮箱</a></div></div></div></footer><div data-astro-transition-persist="astro-urs5wucv-1" class="player" id="player" data-visible="false" data-playing="false"><img class="player__cover" data-el="cover" alt="" width="44" height="44"><div class="player__meta"><div class="player__title" data-el="title">未选择</div><div class="player__artist" data-el="artist">点一首听听</div></div><canvas class="player__viz" data-el="viz" width="192" height="56" aria-hidden="true"></canvas><button class="player__step" type="button" data-el="prev" aria-label="上一首"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 5v14l-9-7 9-7Z"></path><rect x="5" y="5" width="2" height="14" rx="1"></rect></svg></button><button class="player__toggle" type="button" data-el="toggle" aria-label="播放或暂停">▶</button><button class="player__step" type="button" data-el="next" aria-label="下一首"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5v14l9-7-9-7Z"></path><rect x="17" y="5" width="2" height="14" rx="1"></rect></svg></button><div class="player__progress"><i data-el="bar"></i></div><audio data-el="audio" preload="none"></audio></div><script type="module">var e=()=>{let e=document.getElementById(`player`);if(!e)return;let t=e.querySelector(`[data-el="audio"]`),n=e.querySelector(`[data-el="cover"]`),r=e.querySelector(`[data-el="title"]`),i=e.querySelector(`[data-el="artist"]`),a=e.querySelector(`[data-el="toggle"]`),o=e.querySelector(`[data-el="prev"]`),s=e.querySelector(`[data-el="next"]`),c=e.querySelector(`[data-el="bar"]`),l=e.querySelector(`[data-el="viz"]`),u=l.getContext(`2d`),d=null,f=[],p=-1,m=null,h=null,g=null,_=0,v=()=>{if(m)return;let e=window.AudioContext||window.webkitAudioContext;e&&(m=new e,h=m.createAnalyser(),h.fftSize=64,h.smoothingTimeConstant=.78,g=m.createMediaElementSource(t),g.connect(h),h.connect(m.destination))},y=()=>{if(!u||!h)return;let t=h.frequencyBinCount,n=new Uint8Array(t),r=l.width,i=l.height;u.clearRect(0,0,r,i);let a=getComputedStyle(e).getPropertyValue(`--accent`).trim()||`#e0a86a`;u.fillStyle=a;let o=()=>{h.getByteFrequencyData(n),u.clearRect(0,0,r,i);let e=Math.floor(t/22)||1,a=r/22;for(let t=0;t<22;t++){let r=n[t*e]/255,o=Math.max(2,r*i*.92);u.globalAlpha=.35+r*.65,u.fillRect(t*a+1,i-o,a-2,o)}_=requestAnimationFrame(o)};cancelAnimationFrame(_),o()},b=()=>{cancelAnimationFrame(_),_=0,u&&u.clearRect(0,0,l.width,l.height)},x=e=>{document.querySelectorAll(`[data-track-src]`).forEach(t=>{t.classList.toggle(`is-active`,!!e&&t.dataset.trackSrc===e);let n=t.closest(`.track`);n&&n.classList.toggle(`is-active`,!!e&&t.dataset.trackSrc===e)})},S=t=>{e.dataset.playing=String(t),a.textContent=t?`❚❚`:`▶`,a.setAttribute(`aria-label`,t?`暂停`:`播放`),t?y():b()},C=(a,o=!0)=>{d=a.src,t.src=a.src,r.textContent=a.title,i.textContent=a.artist,n.src=a.cover,n.alt=a.title,e.dataset.visible=`true`,e.dataset.single=String(f.length<=1),x(a.src),o&&(v(),m?.resume(),t.play().catch(()=>S(!1)))},w=(e,t)=>{let n=e.closest(`[data-track-list]`);if(!n)return[t];let r=[...n.querySelectorAll(`[data-track-src]`)].map(e=>({src:e.dataset.trackSrc||``,title:e.dataset.trackTitle||`未知曲目`,artist:e.dataset.trackArtist||``,cover:e.dataset.trackCover||``}));return r.length>0?r:[t]},T=e=>{f.length!==0&&(p=(p+e+f.length)%f.length,C(f[p]))},E=e=>{let n=e.target?.closest(`[data-track-src]`);if(!n||!n.dataset.trackSrc)return;e.preventDefault();let r={src:n.dataset.trackSrc,title:n.dataset.trackTitle||`未知曲目`,artist:n.dataset.trackArtist||``,cover:n.dataset.trackCover||``};d===r.src?t.paused?(v(),m?.resume(),t.play()):t.pause():(f=w(n,r),p=f.findIndex(e=>e.src===r.src),p<0&&(p=0),C(r))};o.addEventListener(`click`,()=>T(-1)),s.addEventListener(`click`,()=>T(1)),a.addEventListener(`click`,()=>{d&&(t.paused?(v(),m?.resume(),t.play()):t.pause())}),t.addEventListener(`play`,()=>S(!0)),t.addEventListener(`pause`,()=>S(!1)),t.addEventListener(`ended`,()=>{f.length>1?T(1):S(!1)}),t.addEventListener(`timeupdate`,()=>{let e=t.duration?t.currentTime/t.duration*100:0;c.style.width=`${e}%`});let D=e.querySelector(`.player__progress`);D?.addEventListener(`click`,e=>{if(!t.duration)return;let n=D.getBoundingClientRect(),r=(e.clientX-n.left)/n.width;t.currentTime=Math.max(0,Math.min(1,r))*t.duration}),document.addEventListener(`click`,E),document.addEventListener(`astro:after-swap`,()=>{d&&x(d),S(!t.paused)})};window.__playerBooted||(window.__playerBooted=!0,document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,e,{once:!0}):e());</script><script type="module">var e=()=>{let e=document.querySelector(`.site-header`);if(e){let t=()=>{e.setAttribute(`data-scrolled`,String(window.scrollY>8))};t(),window.addEventListener(`scroll`,t,{passive:!0})}let t=document.querySelectorAll(`.reveal:not(.is-in)`);if(!(`IntersectionObserver`in window)||t.length===0){t.forEach(e=>e.classList.add(`is-in`));return}let n=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&(e.target.classList.add(`is-in`),n.unobserve(e.target))})},{rootMargin:`0px 0px -8% 0px`,threshold:.06});t.forEach((e,t)=>{e.style.setProperty(`--reveal-delay`,`${Math.min(t,6)*60}ms`),n.observe(e)})};document.addEventListener(`astro:page-load`,e),window.__uiBooted||(window.__uiBooted=!0,document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,e):e());</script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050817">
+<title>做一个只给自己看的网站 · 六神Pro</title>
+<meta name="description" content="不追求流量、不做 SEO、不追更新的个人站点，反而更难写——因为没有任何外部理由推着你。">
+<style>
+:root {
+  --bg: #0a0d18;
+  --fg: rgba(255,255,255,0.96);
+  --fg-muted: rgba(220,228,248,0.78);
+  --fg-subtle: rgba(195,206,232,0.65);
+  --border: rgba(255,255,255,0.14);
+  --border-soft: rgba(255,255,255,0.09);
+  --panel-bg: linear-gradient(160deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.025) 100%), rgba(10,24,36,0.42);
+  --shadow-card: inset 0 1px 1px 0 rgba(255,255,255,0.24), inset 0 0 0 1px rgba(255,255,255,0.05);
+  --radius-2xl: 26px;
+  --radius-lg: 16px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'Bodoni MT', Didot, Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: rgba(118,255,214,0.28); }
+
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.bg::before {
+  content: ''; position: absolute; inset: -18px;
+  background: url('/img/background.webp') center/cover no-repeat;
+}
+.bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(8,12,22,0.62) 0%, rgba(8,12,22,0.74) 45%, rgba(8,12,22,0.86) 100%);
+}
+
+.topbar {
+  position: fixed; inset: 0 0 auto; z-index: 20;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 0 clamp(18px, 5vw, 64px);
+  color: var(--fg);
+  background: linear-gradient(to bottom, rgba(6,10,20,0.55), transparent);
+}
+.topbar__brand { font-size: 15px; letter-spacing: 0.02em; }
+.topbar__brand span { color: rgba(255,255,255,0.62); }
+.topbar__back {
+  font-size: 13px; color: var(--fg-muted); padding: 6px 14px;
+  border: 1px solid var(--border-soft); border-radius: 999px;
+  background: rgba(255,255,255,0.05); transition: background 180ms ease;
+}
+.topbar__back:hover { background: rgba(255,255,255,0.12); }
+
+.wrap { max-width: 860px; margin: 104px auto 72px; padding: 0 clamp(16px, 4vw, 28px); }
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  background: var(--panel-bg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(26px, 5vw, 60px);
+}
+
+.eyebrow {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--fg-subtle); margin: 0 0 14px;
+}
+.eyebrow::before { content: ''; width: 18px; height: 1px; background: currentColor; opacity: 0.7; }
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4.4vw, 44px);
+  font-weight: 500; line-height: 1.25; letter-spacing: 0.01em;
+  margin: 0 0 16px;
+}
+.meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  font-size: 12.5px; color: var(--fg-subtle); margin: 0 0 28px;
+  padding-bottom: 22px; border-bottom: 1px solid var(--border-soft);
+}
+.meta .tag {
+  padding: 2px 10px; border-radius: 999px;
+  border: 1px solid var(--border-soft); background: rgba(255,255,255,0.04);
+  font-size: 11.5px; color: var(--fg-muted);
+}
+
+.prose { font-size: 16.5px; line-height: 1.9; color: var(--fg-muted); }
+.prose > * + * { margin-top: 1.05em; }
+.prose h2 {
+  font-family: var(--font-serif); font-size: clamp(21px, 2.6vw, 27px);
+  font-weight: 500; color: var(--fg); margin-top: 2.1em; line-height: 1.35;
+}
+.prose h3 { font-size: 18px; font-weight: 600; color: var(--fg); margin-top: 1.7em; }
+.prose strong { color: var(--fg); font-weight: 600; }
+.prose a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.35); }
+.prose a:hover { text-decoration-color: #fff; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li::marker { color: rgba(255,255,255,0.45); }
+.prose blockquote {
+  margin: 1.6em 0; padding: 0.2em 0 0.2em 1.2em;
+  border-left: 2px solid rgba(255,255,255,0.3); color: var(--fg-subtle);
+}
+.prose code {
+  font-family: var(--font-mono); font-size: 0.86em;
+  padding: 0.15em 0.4em; border-radius: 6px;
+  background: rgba(255,255,255,0.07); border: 1px solid var(--border-soft);
+  color: #fff;
+}
+.prose pre {
+  padding: 18px 20px; border-radius: var(--radius-lg);
+  background: rgba(6,10,20,0.55); border: 1px solid var(--border-soft);
+  overflow-x: auto; font-size: 13.5px; line-height: 1.75;
+}
+.prose pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.prose img { max-width: 100%; border-radius: var(--radius-lg); display: block; height: auto; }
+.prose hr { border: 0; border-top: 1px solid var(--border-soft); margin: 2.4em 0; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.prose th, .prose td { padding: 9px 12px; border-bottom: 1px solid var(--border-soft); text-align: left; }
+.prose th { color: var(--fg); font-weight: 500; }
+
+.footer {
+  max-width: 860px; margin: 0 auto 48px; padding: 0 clamp(16px, 4vw, 28px);
+  display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between;
+  font-size: 12px; color: var(--fg-subtle);
+}
+.footer a:hover { color: #fff; }
+
+@media (max-width: 640px) {
+  .wrap { margin-top: 88px; }
+  .prose { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="topbar__brand" href="/">六神<span>Pro</span></a>
+  <a class="topbar__back" href="/#articles">← 返回文章</a>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <p class="eyebrow">Articles</p>
+    <h1>做一个只给自己看的网站</h1>
+    <p class="meta"><time>2026.10.30</time><span class="tag">随笔</span><span class="tag">建站</span></p>
+    <div class="prose">
+      <p>大部分个人网站的死亡方式是这样的：花两周选主题、配插件、调字体，然后写了两篇文章，第三篇开头存了草稿，之后就再也没打开过。</p>
+      <p>原因不太是“没时间”。是<strong>没有读者</strong>。写博客这件事本身需要一个想象中的观众，一旦观众缺席，写作就变成了自说自话，很快就没劲了。</p>
+      <h2 id="换个前提">换个前提</h2>
+      <p>我这次换了个假设：<strong>这个网站没有读者，包括未来的我自己。</strong></p>
+      <p>它不承担任何功能——不是简历，不是作品集，不指望带来工作机会或关注度。它只是一个柜子，我往里放东西。</p>
+      <p>这个前提一换，很多决定就变简单了：</p>
+      <ul>
+      <li>不用写“对别人有用”的东西，写自己喜欢的就行</li>
+      <li>不用管更新频率，空着也是空着</li>
+      <li>不用迁就搜索引擎，标题可以起得很随意</li>
+      <li>不用装评论、统计、订阅按钮</li>
+      </ul>
+      <p>反过来，审美上的要求反而变高了：因为唯一的使用者是我，所以<strong>每一处细节都得我自己看着舒服</strong>。</p>
+      <h2 id="关于技术选择">关于技术选择</h2>
+      <p>我用 Astro 来做，理由很朴素：</p>
+      <ol>
+      <li>它默认输出静态 HTML，客户端 JavaScript 接近于零。打开快，这是基本礼貌，哪怕对方只有我。</li>
+      <li>它支持“内容集合”——每一类内容（歌、画、文章）有自己的字段规则，字段写错直接构建失败。这比 CMS 后台可靠。</li>
+      <li>它的页面路由是基于文件系统的，加一个新栏目就是加一个目录。</li>
+      </ol>
+      <p>第三点是我最看重的。下面这段是加一个新模块时的目录形状：</p>
+      <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>src/modules/movies/</span></span>
+      <span class="line"><span>  index.ts      # 元数据：标题、图标、排序</span></span>
+      <span class="line"><span>  List.astro    # 列表怎么显示</span></span>
+      <span class="line"><span>  Detail.astro  # 详情怎么显示</span></span></code></pre>
+      <p>导航、首页区块、路由、RSS 会自动出现。<strong>不需要改任何已有文件。</strong></p>
+      <h2 id="一些具体的取舍">一些具体的取舍</h2>
+      <table>
+      <thead>
+      <tr>
+      <th>决定</th>
+      <th>选了</th>
+      <th>没选</th>
+      <th>原因</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>渲染方式</td>
+      <td>静态生成</td>
+      <td>服务端渲染</td>
+      <td>没有动态数据，不需要</td>
+      </tr>
+      <tr>
+      <td>内容存储</td>
+      <td>Markdown + Git</td>
+      <td>数据库 / CMS</td>
+      <td>能 diff，能回滚，不依赖服务</td>
+      </tr>
+      <tr>
+      <td>样式</td>
+      <td>原生 CSS 变量</td>
+      <td>组件库</td>
+      <td>页面少，不想多一层抽象</td>
+      </tr>
+      <tr>
+      <td>动效</td>
+      <td>CSS + 少量 JS</td>
+      <td>动效框架</td>
+      <td>每页只留一个“记忆点”</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>最后一条是我这次特意给自己立的规矩：<strong>每页只许有一个显眼的动效</strong>。之前做东西总想把所有技术都塞进去，结果页面又卡又吵，反而没了重点。</p>
+      <h2 id="什么时候算做完">什么时候算做完</h2>
+      <p>没有“做完”这回事。但有一个最低标准：<strong>自己愿意点开它</strong>。</p>
+      <p>如果三个月后我自己都不打开它，那说明这个柜子做得不好——不是内容不够多，是打开它的动作不够舒服。</p>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <span>© 2026 SixGodPro</span>
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鄂ICP备2026071254号-1</a>
+</footer>
+</body>
+</html>
