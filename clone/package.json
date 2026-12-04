@@ -8,8 +8,8 @@
   },
   "scripts": {
     "build:playlist": "node ./scripts/build-playlist.mjs",
-    "prebuild": "npm run build:playlist",
-    "pretest": "npm run build:playlist",
+    "prebuild": "npm run build:playlist && npm run build:photos",
+    "pretest": "npm run build:playlist && npm run build:photos",
     "dev": "vite",
     "build": "vite build",
     "test": "node --test",
@@ -20,7 +20,8 @@
     "deploy:remote": "npm run deploy && npm run sync:remote",
     "deploy:quick": "npm run deploy && node ./scripts/deploy-remote.mjs --quick",
     "serve:root": "node ./scripts/local-server.mjs -r .. -H 127.0.0.1 -p 5500",
-    "deploy:serve": "npm run deploy && npm run serve:root"
+    "deploy:serve": "npm run deploy && npm run serve:root",
+    "build:photos": "node ./scripts/build-photos.mjs"
   },
   "dependencies": {
     "music-metadata": "^12.3.3",

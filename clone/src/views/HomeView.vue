@@ -1,15 +1,23 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import LinkSection from '../components/LinkSection.vue'
 import ArticleFeed from '../components/ArticleFeed.vue'
 import MusicPlayer from '../components/MusicPlayer.vue'
 import ModalFrame from '../components/ModalFrame.vue'
+import PhotoSection from '../components/PhotoSection.vue'
 import { decorateLinks } from '../lib/links.js'
 import { useLinkSections } from '../composables/useLinkSections.js'
 import { useLinkNavigation } from '../composables/useLinkNavigation.js'
 
 const { sections, loadError, fetchSections } = useLinkSections()
 const { modalSrc, handleLinkClick } = useLinkNavigation()
+
+const photos = ref([])
+
+onMounted(async () => {
+  const { fetchPhotos } = await import('../services/photos.js')
+  photos.value = await fetchPhotos()
+})
 
 const primarySection = computed(() => sections.value[0] || null)
 const restSections = computed(() => sections.value.slice(1))
@@ -49,6 +57,7 @@ const restSections = computed(() => sections.value.slice(1))
           <ArticleFeed v-if="sec.id === 'articles'" :articles="sec.links" />
         </LinkSection>
       </template>
+      <PhotoSection :photos="photos" />
     </section>
 
     <ModalFrame v-if="modalSrc" :src="modalSrc" @close="modalSrc = ''" />

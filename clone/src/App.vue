@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import BackgroundStage from './components/BackgroundStage.vue'
 import PetalBreeze from './components/PetalBreeze.vue'
 import CustomCursor from './components/CustomCursor.vue'
@@ -9,11 +9,15 @@ import HomeView from './views/HomeView.vue'
 import site from './site.config.js'
 import { useSpotlight } from './composables/useSpotlight.js'
 import { useSceneScroll } from './composables/useSceneScroll.js'
+import { useWallpaper } from './composables/useWallpaper.js'
 
 const root = ref(null)
 const opening = ref(null)
 const content = ref(null)
 const wallpaper = site.wallpaper
+const { custom: customWallpaper } = useWallpaper()
+// 访客选过壁纸就用他的，否则用默认
+const backgroundImage = computed(() => customWallpaper.value || wallpaper.image)
 
 useSpotlight(root)
 useSceneScroll(root, opening, content)
@@ -21,7 +25,7 @@ useSceneScroll(root, opening, content)
 
 <template>
   <div ref="root" class="page">
-    <BackgroundStage :image="wallpaper.image" :blur="wallpaper.blur" :overlay="wallpaper.overlay" />
+    <BackgroundStage :image="backgroundImage" :blur="wallpaper.blur" :overlay="wallpaper.overlay" />
     <PetalBreeze />
     <CustomCursor />
     <a class="skip-link" href="#discover">跳到主页内容</a>
@@ -36,6 +40,7 @@ useSceneScroll(root, opening, content)
         <a href="#site">站点</a>
         <a href="#friends">朋友</a>
         <a href="#articles">文章</a>
+        <a href="#photos">相片</a>
         <a class="back-to-scene" href="#opening">返回主页</a>
       </nav>
     </header>
