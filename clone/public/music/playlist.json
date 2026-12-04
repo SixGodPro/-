@@ -10,6 +10,26 @@
     "lrc": ""
   },
   {
+    "id": "LIONE - Leave This Place",
+    "title": "Leave This Place",
+    "artist": "LIONE",
+    "album": "Leave This Place",
+    "duration": 0,
+    "src": "/music/02-LIONE%20-%20Leave%20This%20Place.mp3",
+    "cover": "/music/covers/LIONE%20-%20Leave%20This%20Place.png",
+    "lrc": ""
+  },
+  {
+    "id": "Synx,Kaivaan,Bao The Whale - Escape (Synx Remix)",
+    "title": "Escape (Synx Remix)",
+    "artist": "Synx,Kaivaan,Bao The Whale",
+    "album": "",
+    "duration": 0,
+    "src": "/music/03-Synx,Kaivaan,Bao%20The%20Whale%20-%20Escape%20(Synx%20Remix).mp3",
+    "cover": "",
+    "lrc": ""
+  },
+  {
     "id": "Au5 - Answers (Extended Mix)",
     "title": "Answers (Extended Mix)",
     "artist": "Au5",
