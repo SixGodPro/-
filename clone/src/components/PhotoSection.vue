@@ -70,8 +70,9 @@ function onSetWallpaper(photo) {
 
 .photo-section__title-group {
   display: flex;
-  align-items: center;
-  gap: 0.9rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
 }
 
 .photo-section__badge {
@@ -81,8 +82,9 @@ function onSetWallpaper(photo) {
   color: var(--fg-muted);
   font-family: 'MinecraftPixel', monospace;
   font-size: 1rem;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: 0.08em;
 }
 
 .photo-section__badge::before {
@@ -95,11 +97,12 @@ function onSetWallpaper(photo) {
 
 .photo-section h2 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-  font-weight: 400;
+  font-size: clamp(1.4rem, 3.2vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.2;
   letter-spacing: 0.04em;
-  color: var(--fg-strong);
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 }
 
 .photo-section__reset {
