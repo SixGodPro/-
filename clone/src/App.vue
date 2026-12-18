@@ -70,6 +70,10 @@ useSceneScroll(root, opening, content)
       <a class="footer__home" href="#opening">返回主页</a>
       <span>© {{ new Date().getFullYear() }} SixGodPro</span>
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鄂ICP备2026071254号-1</a>
+      <a class="footer__police" href="https://beian.mps.gov.cn/#/query/webSearch?code=42030002420442" target="_blank" rel="noopener noreferrer">
+        <img src="/icon/beian.png" alt="" width="20" height="20" aria-hidden="true" />
+        <span>鄂公网安备42030002420442号</span>
+      </a>
     </footer>
   </div>
 </template>
@@ -288,6 +292,8 @@ useSceneScroll(root, opening, content)
   color: var(--fg-subtle);
   font-size: 0.75rem;
 }
+.footer__police { display: inline-flex; align-items: center; gap: 6px; }
+.footer__police img { width: 16px; height: 16px; flex: none; opacity: 0.85; }
 .footer__home { margin-right: auto; color: var(--fg); font-size: 0.9rem; letter-spacing: 0.04em; transition: color 180ms ease; }
 .footer a:hover { color: var(--fg-strong); }
 .skip-link { position: fixed; z-index: 50; top: 12px; left: 12px; padding: 10px 16px; background: #153743; color: white; transform: translateY(-150%); border-radius: 6px; }

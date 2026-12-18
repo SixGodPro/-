@@ -21,7 +21,7 @@ export const site = {
    */
   icp: '鄂ICP备2026071254号-1',
   /** 公安联网备案号，同样留空则不显示 */
-  police: '',
+  police: '鄂公网安备42030002420442号',
   socials: [
     { label: 'GitHub', href: 'https://github.com/SixGodPro' },
     { label: '邮箱', href: 'mailto:359196506@qq.com' },

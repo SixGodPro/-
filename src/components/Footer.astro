@@ -21,10 +21,12 @@ const hasPolice = Boolean(site.police);
             {hasIcp && hasPolice && <span aria-hidden="true">　</span>}
             {hasPolice && (
               <a
-                href="https://beian.mps.gov.cn/#/query/webSearch"
+                class="site-footer__police"
+                href="https://beian.mps.gov.cn/#/query/webSearch?code=42030002420442"
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <img src="/icon/beian.png" alt="" width="16" height="16" aria-hidden="true" />
                 {site.police}
               </a>
             )}
